@@ -1,12 +1,18 @@
--- Таблица рекордов для «Последнего Огонька».
+-- Таблица рекордов для «Последнего Огонька» (версия с уровнями, героями и ежедневным забегом).
 -- Выполните целиком в Supabase: SQL Editor -> New query -> вставить -> Run.
+-- Если вы уже запускали старую версию этого скрипта, сначала выполните:
+--   drop table if exists public.scores cascade;
 
 create table if not exists public.scores (
   id         bigint generated always as identity primary key,
   name       text    not null check (char_length(name) between 2 and 16 and name = btrim(name)),
-  seconds    integer not null check (seconds between 0 and 600),
-  kills      integer not null check (kills between 0 and 50000),
-  level      integer not null check (level between 1 and 300),
+  mode       text    not null default 'main' check (mode ~ '^(main|daily-[0-9]{4}-[0-9]{2}-[0-9]{2})$'),
+  hero       text    not null default 'ember' check (hero in ('ember','candle','lamp','match')),
+  score      integer not null check (score between 0 and 1000000),
+  stage      integer not null check (stage between 1 and 5),
+  kills      integer not null check (kills between 0 and 100000),
+  seconds    integer not null check (seconds between 0 and 36000),
+  level      integer not null check (level between 1 and 500),
   won        boolean not null default false,
   created_at timestamptz not null default now()
 );
@@ -22,10 +28,18 @@ create policy "scores insert" on public.scores for insert to anon with check (tr
 grant usage on schema public to anon;
 grant select, insert on public.scores to anon;
 
--- Лучший результат каждого имени (имена без учёта регистра).
-create or replace view public.leaderboard with (security_invoker = on) as
-select distinct on (lower(name)) name, seconds, kills, level, won, created_at
+-- Лучший результат каждого имени в режиме (кампания или конкретный день).
+drop view if exists public.leaderboard;
+create view public.leaderboard with (security_invoker = on) as
+select distinct on (mode, lower(name)) name, mode, hero, score, stage, kills, seconds, level, won, created_at
 from public.scores
-order by lower(name), seconds desc, kills desc;
+order by mode, lower(name), score desc, created_at;
 
-grant select on public.leaderboard to anon;
+-- То же, но отдельно для каждого героя.
+drop view if exists public.leaderboard_hero;
+create view public.leaderboard_hero with (security_invoker = on) as
+select distinct on (mode, hero, lower(name)) name, mode, hero, score, stage, kills, seconds, level, won, created_at
+from public.scores
+order by mode, hero, lower(name), score desc, created_at;
+
+grant select on public.leaderboard, public.leaderboard_hero to anon;
