@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Последний Огонёк</title>
-<meta name="description" content="Бесплатная браузерная игра: пять уровней ночного леса, герои, эволюции и боссы. Без регистрации, только имя для таблицы рекордов.">
+<meta name="description" content="Бесплатная браузерная игра: 15 уровней ночного леса, герои, эволюции и боссы. Без регистрации, только имя для таблицы рекордов.">
 <meta property="og:title" content="Последний Огонёк">
-<meta property="og:description" content="Пройдите пять уровней ночного леса и победите Пожирателя тьмы. Играйте прямо в браузере, без регистрации.">
+<meta property="og:description" content="Пройдите 15 уровней ночного леса и одолейте Бездну. Играйте прямо в браузере, без регистрации.">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c2 6 10 9 10 18a10 10 0 0 1-20 0c0-5 3-8 5-10 0 5 2 7 5 7-2-6 0-11 0-15z' fill='%23ff8a2a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
 <style>
 /* VOICE: ночная сказка у костра, тихо и тревожно
    IDEA: фонарь в тёмном лесу, игра заключена в его тёплую рамку
-   PICTURE: сама игра: огонёк в круге света, пять локаций, тени с глазами из темноты
+   PICTURE: сама игра: огонёк в круге света, пятнадцать локаций, тени с глазами из темноты
    COLOUR and TYPE: ночь #0b0d12, хвоя #0c140f, пламя #ff8a2a, свет #ffd36b; Philosopher + Rubik
    LAYOUT: навигация, игровое поле во всю ширину, таблица рекордов, затем справочник */
 :root{color-scheme:dark;--bg:#0b0d12;--ink:#efe6d8;--mute:#a89f93;--ember:#ff8a2a;--gold:#ffd36b;--line:#262b36;--card:#141821}
@@ -139,7 +139,7 @@ footer{color:var(--mute);font-size:13px;padding-top:0}
 </div></nav>
 <header class="band"><div class="wrap">
   <h1>Последний Огонёк</h1>
-  <p>Пять уровней ночного леса и Пожиратель тьмы в конце. Бесплатно и без регистрации: введите имя и играйте.</p>
+  <p>15 уровней ночного леса, боссы и Бездна в конце. Бесплатно и без регистрации: введите имя и играйте.</p>
 </div></header>
 <main class="band" id="play" style="padding-top:0"><div class="wrap">
   <div class="box">
@@ -238,16 +238,37 @@ const HEROES={
 const STAGES=[
  {n:'Опушка',d:'Знакомый лес. Тени только просыпаются.',q:60,types:{shade:7,moth:3},hp:1,cap:40,int:.6,obst:'tree',dark:.82},
  {n:'Болото',d:'Туман и вязкая трясина. Пауки плетут сети, ведьмины огоньки стреляют издалека.',q:100,types:{shade:4,moth:2,spider:2,wisp:2},hp:1.7,cap:50,int:.5,obst:'swamp',dark:.84,fog:1},
- {n:'Снежный лес',d:'Лёд скользит под ногами, из метели пикируют вороны. В конце ждёт Королева мотыльков.',q:140,types:{shade:3,moth:2,crow:3,golem:1},hp:2.5,cap:60,int:.42,obst:'pine',dark:.78,snow:1,ice:1,boss:'queen'},
+ {n:'Снежный лес',d:'Лёд скользит под ногами, из метели пикируют вороны. В конце ждёт Королева мотыльков.',q:140,types:{shade:3,moth:2,crow:3,golem:1},hp:2.5,cap:60,int:.42,obst:'pine',dark:.78,snow:1,ice:1,boss:'queen',ev:['moth',24,'Рой мотыльков!']},
  {n:'Руины',d:'Каменные колонны, жаровни и двойники, повторяющие ваши шаги.',q:180,types:{golem:2,wisp:2,spider:2,double:2,shade:2,crow:1},hp:3.4,cap:70,int:.36,obst:'pillar',dark:.84},
- {n:'Сердце тьмы',d:'Самая тёмная часть леса. Здесь живёт Пожиратель тьмы.',q:220,types:{shade:3,moth:2,spider:1,wisp:2,crow:2,golem:2,double:1},hp:4.4,cap:80,int:.3,obst:'root',dark:.9,boss:'boss'}
+ {n:'Сердце тьмы',d:'Самая тёмная часть леса. Здесь живёт Пожиратель тьмы.',q:220,types:{shade:3,moth:2,spider:1,wisp:2,crow:2,golem:2,double:1},hp:4.4,cap:80,int:.3,obst:'root',dark:.9,boss:'boss',ev:['moth',24,'Рой мотыльков!']},
+ {n:'Грибная чаща',d:'Светящиеся грибы выше роста огонька. Под шляпками прячутся летучие мыши, а слизни делятся надвое.',q:240,types:{shade:3,moth:2,spider:1,bat:3,slime:3},hp:5.4,cap:85,int:.28,obst:'shroom',dark:.86,fog:1},
+ {n:'Старое кладбище',d:'Покосившиеся надгробия. Призраки проходят сквозь камень, гнилушки взрываются рядом с вами.',q:260,types:{shade:3,crow:2,bat:2,slime:1,ghost:3,rotling:3},hp:6.4,cap:88,int:.27,obst:'grave',dark:.88,fog:1},
+ {n:'Терновая лощина',d:'Колючие корни и гнёзда ос. Терновник стреляет с места, жуки-тараны бросаются напролом.',q:280,types:{shade:2,spider:2,ghost:1,rotling:1,thorn:3,beetle:3,wasp:3},hp:7.5,cap:92,int:.26,obst:'root',dark:.85,ev:['wasp',28,'Осиный рой!']},
+ {n:'Ледяное озеро',d:'Скользкий лёд и вьюга. Ледяные духи замедляют огонёк, черепахи прикрыты панцирем.',q:300,types:{shade:2,crow:2,golem:1,wasp:1,beetle:2,frost:3,turtle:3},hp:8.6,cap:95,int:.25,obst:'pine',dark:.8,snow:1,ice:1},
+ {n:'Застава Стража',d:'Древняя крепость на краю леса. Шаманы лечат гарнизон, а ворота стережёт Страж заставы.',q:320,types:{golem:2,double:2,thorn:2,beetle:2,turtle:2,frost:1,ghost:1,shaman:3},hp:9.8,cap:98,int:.24,obst:'pillar',dark:.86,boss:'warden'},
+ {n:'Кристальные пещеры',d:'Холодный свет кристаллов. Мерцатели прыгают сквозь пространство, кроты вырываются из-под земли.',q:340,types:{bat:3,spider:2,wisp:2,turtle:1,shaman:1,blink:3,mole:3},hp:11,cap:102,int:.23,obst:'crystal',dark:.9,ev:['bat',26,'Стая летучих мышей!']},
+ {n:'Гнилая топь',d:'Трясина хуже болотной. Пиявки пьют огонь и залечивают раны, гнилушки лопаются в тумане.',q:360,types:{slime:3,rotling:3,spider:2,wisp:2,mole:1,frost:1,leech:4},hp:12.3,cap:105,int:.22,obst:'swamp',dark:.88,fog:1},
+ {n:'Грозовой перевал',d:'Голые сосны на ветру. Грозовые тучи бьют молниями, некроманты поднимают павших.',q:380,types:{crow:3,wasp:2,beetle:2,ghost:2,blink:1,necro:3,cloud:3},hp:13.7,cap:108,int:.21,obst:'pine',dark:.86,ev:['wasp',32,'Осиный рой!']},
+ {n:'Пепелище',d:'Выжженный лес. С неба сыплется пепел, а лавовые трещины обжигают огонёк.',q:400,types:{golem:2,double:2,rotling:2,beetle:2,leech:2,necro:2,cloud:2,blink:2,turtle:1},hp:15.2,cap:112,int:.2,obst:'root',dark:.84,ash:1,lava:1},
+ {n:'Бездна',d:'Край мира, где кончается свет. Здесь собрались все тени леса, и сама Бездна смотрит на вас.',q:420,types:{shade:2,moth:1,golem:1,double:1,ghost:2,shaman:1,frost:1,leech:1,mole:1,blink:2,necro:2,cloud:1,wasp:2,bat:1},hp:17,cap:118,int:.18,obst:'crystal',dark:.93,boss:'abyss',ev:['moth',30,'Рой мотыльков!']}
 ];
+const NS=STAGES.length;
 const LOOK=[
  {bg:'#0c140f',spots:[[34,58,40],[0,0,0],[40,36,30]],grass:['#1a2c21','#24402e'],stone:['#252c28','#323b35'],glow:'rgba(110,220,200,1)',cap:['#0a120d','#0f1c14','#152619','#1c3222']},
  {bg:'#0b1312',spots:[[30,62,55],[0,0,0],[22,40,30]],grass:['#18291f','#223a2c'],stone:['#20282a','#2b3436'],glow:'rgba(150,255,170,1)'},
  {bg:'#1d242c',spots:[[225,235,245],[60,70,85],[0,0,0]],grass:null,stone:['#3a4450','#566270'],glow:'rgba(160,210,255,1)',cap:['#0b1518','#10201f','#173029','#dfeaf0']},
  {bg:'#16130f',spots:[[64,56,44],[0,0,0],[40,34,26]],grass:['#252a1c','#2f3622'],stone:['#2e2a25','#3d372f'],glow:'rgba(255,170,80,1)'},
- {bg:'#0f0b16',spots:[[64,32,86],[0,0,0],[30,15,40]],grass:['#22172c','#2c1d38'],stone:['#231c2a','#2f2638'],glow:'rgba(200,120,255,1)'}
+ {bg:'#0f0b16',spots:[[64,32,86],[0,0,0],[30,15,40]],grass:['#22172c','#2c1d38'],stone:['#231c2a','#2f2638'],glow:'rgba(200,120,255,1)'},
+ {bg:'#0d1014',spots:[[40,70,90],[0,0,0],[60,40,80]],grass:['#1a2430','#22303d'],stone:['#262a33','#323845'],glow:'rgba(120,200,255,1)',shroom:['#3a7aa8','#a0e4ff']},
+ {bg:'#101210',spots:[[56,60,52],[0,0,0],[30,32,28]],grass:['#1e231c','#272d24'],stone:['#2c2f2c','#3a3e3a'],glow:'rgba(190,220,200,1)'},
+ {bg:'#14100c',spots:[[70,50,30],[0,0,0],[40,30,18]],grass:['#2a2418','#342c1c'],stone:['#2e281f','#3e362a'],glow:'rgba(255,220,120,1)'},
+ {bg:'#1a2230',spots:[[200,225,245],[50,70,95],[0,0,0]],grass:null,stone:['#3a4858','#5a6a7c'],glow:'rgba(140,220,255,1)',cap:['#0a1418','#0e1d22','#14292e','#d4e6f0'],frost:1},
+ {bg:'#15120e',spots:[[70,60,48],[0,0,0],[44,36,28]],grass:['#262818','#30331f'],stone:['#302b25','#423b32'],glow:'rgba(255,190,100,1)',tiles:1},
+ {bg:'#0a0d16',spots:[[40,50,110],[0,0,0],[70,40,110]],grass:null,stone:['#1e2236','#2c3250'],glow:'rgba(150,170,255,1)',cry:['#9aa8ff','#3a3f8a']},
+ {bg:'#0c120d',spots:[[40,62,30],[0,0,0],[26,40,20]],grass:['#1a2716','#24351d'],stone:['#1f2620','#2b332b'],glow:'rgba(180,255,120,1)'},
+ {bg:'#101318',spots:[[60,70,90],[0,0,0],[36,40,55]],grass:['#1b2128','#232a33'],stone:['#262b33','#353b45'],glow:'rgba(200,220,255,1)',cap:['#090d10','#0d1418','#121c21','#1a262c']},
+ {bg:'#130e0c',spots:[[80,40,20],[0,0,0],[50,40,36]],grass:null,stone:['#2a2220','#3a2f2b'],glow:'rgba(255,120,50,1)'},
+ {bg:'#08060c',spots:[[50,20,70],[0,0,0],[20,10,30]],grass:['#150f1d','#1c1426'],stone:['#18121f','#231a2c'],glow:'rgba(220,90,255,1)',cry:['#c070ff','#3a1858']}
 ];
 const ET={
  shade:{n:'Тень',hp:12,spd:55,r:13,dmg:10,xp:1},
@@ -384,7 +405,9 @@ const ACH=[
  {id:'hunter',n:'Охотник',d:'Убить 1000 врагов за всё время. Открывает Лампаду'},
  {id:'queen',n:'Королева пала',d:'Победить Королеву мотыльков'},
  {id:'ruins',n:'Руины позади',d:'Пройти Руины. Открывает Спичку'},
- {id:'dawn',n:'Рассвет',d:'Пройти все пять уровней'},
+ {id:'dawn',n:'Рассвет',d:'Пройти Сердце тьмы, пятый уровень'},
+ {id:'bastion',n:'Застава пала',d:'Пройти десять уровней'},
+ {id:'sunrise',n:'Последний рассвет',d:'Пройти все 15 уровней'},
  {id:'clean',n:'Неприкасаемый',d:'Пройти уровень, не получив урона'},
  {id:'evo',n:'Эволюция',d:'Получить любую эволюцию'},
  {id:'collector',n:'Коллекционер',d:'Собрать 6 разных скилов в одном забеге'},
@@ -446,7 +469,7 @@ function music(){const a=AU.ctx;if(!a||AU.pad)return;
  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.06;lg.gain.value=260;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
  const dl=a.createDelay(1),fb=a.createGain();dl.delayTime.value=.42;fb.gain.value=.4;dl.connect(fb);fb.connect(dl);dl.connect(AU.mus);
  AU.bell=a.createGain();AU.bell.connect(AU.mus);AU.bell.connect(dl);AU.pad=g}
-function musicStage(){AU.k=[1,.89,1.06,.84,.75][(G?G.stage:1)-1]||1;if(!AU.oscs)return;const t=AU.ctx.currentTime;for(const[o,f]of AU.oscs)o.frequency.setTargetAtTime(f*AU.k,t,1.5)}
+function musicStage(){AU.k=[1,.89,1.06,.84,.75,.95,.8,1.12,1,.79,1.19,.84,1.06,.89,.71][(G?G.stage:1)-1]||1;if(!AU.oscs)return;const t=AU.ctx.currentTime;for(const[o,f]of AU.oscs)o.frequency.setTargetAtTime(f*AU.k,t,1.5)}
 function bell(f){const a=AU.ctx,t=a.currentTime;for(const[m,v]of[[1,.06],[2.01,.02],[3.02,.008]]){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*m;
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(g);g.connect(AU.bell);o.start(t);o.stop(t+2.5)}}
 const SCALE=[220,261.63,293.66,329.63,392,440,523.25,587.33];
@@ -467,7 +490,7 @@ const maxHp=()=>(100*HR().hp+10*mlv('hp'))*(1+.2*L('wick'))*(mod('glass')?.5:1);
 const speed=()=>160*HR().spd*(1+.04*mlv('spd'))*(1+.1*L('draft'));
 const magnet=()=>60*(1+.3*L('pull'));
 const dmgMul=()=>HR().dmg*(1+.05*mlv('dmg'))*(mod('glass')?1.5:1);
-const score=()=>G.kills*10+(G.won?5:G.stage-1)*2000+(G.won?5000+Math.max(0,1800-Math.floor(G.t))*5:0);
+const score=()=>G.kills*10+(G.won?NS:G.stage-1)*2000+(G.won?5000+Math.max(0,5400-Math.floor(G.t))*5:0);
 
 function newGame(mode='main',hero='ember',mods=[],extra=null){
  G={mode,hero,mods,t:0,kills:0,coins:0,stage:1,revived:0,rerolls:0,won:false,
@@ -491,7 +514,7 @@ function saveGame(quiet){if(!G||G.over||G.t<1)return;
   chestDone:G.chestDone,evDone:G.evDone,hitStage:G.hitStage,revived:G.revived,rerolls:G.rerolls,p:G.p,sk:G.sk,cd:G.cd,pending:G.pending,E,X:G.X.map(x=>({x:x.x,y:x.y,v:x.v})),
   I:G.I,W:G.W,bi:G.boss?E.indexOf(G.boss):-1,at:Date.now()});
  saveMeta();if(!quiet){G.savedA=1.6;sfx('save')}}
-const loadSave=()=>{const d=store.get(SAVE,null);return d&&d.v==2&&d.p&&HEROES[d.hero]?d:null};
+const loadSave=()=>{const d=store.get(SAVE,null);return d&&d.v==2&&d.p&&HEROES[d.hero]&&!(d.stage>NS)?d:null};
 function cont(){const d=loadSave();if(!d){heroSelect();return}newGame(d.mode,d.hero,d.mods||[]);
  const keys=['t','kills','coins','stage','killed','quota','toSpawn','bossSp','chestDone','evDone','hitStage','revived','rerolls','p','sk','cd','pending','E','X','I','W'];
  for(const k of keys)if(d[k]!=null)G[k]=d[k];G.boss=d.bi>=0?G.E[d.bi]||null:null;musicStage();renderOwned();st='play';hide();toast(`Уровень ${G.stage} · ${stg().n}`);if(G.pending>0)openLevelUp()}
@@ -500,21 +523,25 @@ function cont(){const d=loadSave();if(!d){heroSelect();return}newGame(d.mode,d.h
 const OS=140;
 const hsh=(i,j,k)=>{const s=Math.sin(i*127.1+j*311.7+k*74.7)*43758.5453;return s-Math.floor(s)};
 function obsAt(i,j){const k=G.stage*7,r=hsh(i,j,21+k),kind=stg().obst;const x=i*OS+20+hsh(i,j,22+k)*(OS-40),y=j*OS+20+hsh(i,j,23+k)*(OS-40);
+ if(kind=='grave')return r<.15?{x,y,r:11+hsh(i,j,24+k)*5,k:kind,tilt:(hsh(i,j,25+k)-.5)*.3,cross:hsh(i,j,26+k)<.3}:null;
+ if(kind=='crystal')return r<.13?{x,y,r:12+hsh(i,j,24+k)*12,k:kind,n:3+(hsh(i,j,25+k)*3|0),a:hsh(i,j,26+k)*TAU}:null;
  if(kind=='pillar')return r<.16?{x,y,r:15+hsh(i,j,24+k)*9,k:kind,fire:hsh(i,j,25+k)<.35}:null;
  if(r<(kind=='swamp'?.07:.12)){const cr=34+hsh(i,j,24+k)*30;return{x,y,r:kind=='swamp'||kind=='root'?10+cr*.12:cr*.3,cr,k:kind}}return null}
-function poolAt(i,j){if(stg().obst!='swamp')return null;const r=hsh(i,j,91);if(r<.58)return null;return{x:i*OS+OS/2+(hsh(i,j,92)-.5)*40,y:j*OS+OS/2+(hsh(i,j,93)-.5)*40,rx:36+r*40,ry:22+r*20}}
+function poolAt(i,j){const s=stg();if(s.obst!='swamp'&&!s.lava)return null;const r=hsh(i,j,91);if(r<(s.lava?.8:.58))return null;return{x:i*OS+OS/2+(hsh(i,j,92)-.5)*40,y:j*OS+OS/2+(hsh(i,j,93)-.5)*40,rx:36+r*40,ry:22+r*20}}
 function nearObs(x,y,f){const i0=Math.floor(x/OS),j0=Math.floor(y/OS);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const o=obsAt(i0+i,j0+j);if(o)f(o)}}
 function collide(e){nearObs(e.x,e.y,o=>{const dx=e.x-o.x,dy=e.y-o.y,rr=o.r+e.r,d2=dx*dx+dy*dy;if(d2<rr*rr){const d=Math.sqrt(d2)||1;e.x=o.x+dx/d*rr;e.y=o.y+dy/d*rr}})}
 function inPool(x,y){const i0=Math.floor(x/OS),j0=Math.floor(y/OS);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const p=poolAt(i0+i,j0+j);if(p&&((x-p.x)/p.rx)**2+((y-p.y)/p.ry)**2<1)return true}return false}
-function pickType(){const t=stg().types;let s=0;for(const k in t)s+=t[k];let r=R()*s;for(const k in t)if((r-=t[k])<0)return k;return 'shade'}
+function pickType(){const t=stg().types;let s=0;for(const k in t)s+=t[k];let r=R()*s;for(const k in t)if((r-=t[k])<0)return ET[k]?k:'shade';return 'shade'}
+// рост скорости/урона врагов: полный темп на уровнях 1–5, дальше мягче
+const stUp=w=>w==1?Math.min(G.stage-1,4):Math.max(0,G.stage-5);
 function spawn(type,x,y,sum){
  const b=ET[type],s=stg(),prog=G.killed/Math.max(1,G.quota);
  const m=(b.boss?1:s.hp*(1+.4*prog))*(mod('tough')?1.4:1),hp=b.hp*m;
- const e={type,x,y,r:b.r,hp,mhp:hp,spd:b.spd*(mod('fast')?1.25:1)*(b.boss?1:1+.06*(G.stage-1)),dmg:Math.round(b.dmg*(1+.15*(G.stage-1))),xp:b.xp,
+ const e={type,x,y,r:b.r,hp,mhp:hp,spd:b.spd*(mod('fast')?1.25:1)*(b.boss?1:1+.06*stUp(1)+.02*stUp(2)),dmg:Math.round(b.dmg*(1+.15*stUp(1)+.07*stUp(2))),xp:b.xp,
   seed:R()*99,fl:0,rc:0,burn:0,bt:0,kx:0,ky:0,ch:0,chT:3,tm:type=='crow'?1.1:1+R()*2,sm:4,ph:0,vx:0,vy:0,sum:sum?1:0};
  G.E.push(e);if(type=='wasp'&&!sum)for(let i=0;i<3;i++)spawn('wasp',x+(R()-.5)*50,y+(R()-.5)*50,true);return e}
 function edgePos(){const a=R()*TAU,d=Math.hypot(W,H)/2+40;return[G.p.x+Math.cos(a)*d,G.p.y+Math.sin(a)*d]}
-function circle(type,n){for(let i=0;i<n;i++){const a=i/n*TAU;spawn(type,G.p.x+Math.cos(a)*400,G.p.y+Math.sin(a)*400,true)}}
+function circle(type,n){if(!ET[type])type='moth';for(let i=0;i<n;i++){const a=i/n*TAU;spawn(type,G.p.x+Math.cos(a)*400,G.p.y+Math.sin(a)*400,true)}}
 function nearest(x,y,md,ex){let b=null,bd=md*md;for(const e of G.E){if(e.dead||e.hide||(ex&&ex.has(e)))continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;b=e}}return b}
 function burst(x,y,col,n,sp=170){for(let i=0;i<n&&G.Q.length<700;i++){const a=R()*TAU,s=40+R()*sp;G.Q.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.3+R()*.5,col,r:1+R()*2})}}
 function shoot(e,n,spread,spd=170){const a0=Math.atan2(G.p.y-e.y,G.p.x-e.x);for(let i=0;i<n;i++){const a=n>6?i/n*TAU:a0+(i-(n-1)/2)*spread;
@@ -545,10 +572,10 @@ function useItem(it){const p=G.p;sfx(it.k=='chest'?'chest':'item');burst(it.x,it
  else if(it.k=='magnet'){for(const x of G.X)x.pull=1;toast('Магнит: все угольки ваши')}
  else{bomb(Math.max(W,H)*.7,120+G.stage*60);toast('Бомба!')}}
 function stageClear(){G.clearT=2.4;for(const it of G.I)if(it.k!='bomb')useItem(it);G.I=[];for(const x of G.X)x.pull=1;for(const e of G.E)if(!e.dead){e.dead=1;burst(e.x,e.y,'#9a7cff',6)}G.EB=[];sfx('clear');
- toast(`${stg().n}: уровень пройден!`,1);if(!G.hitStage)ach('clean');if(G.stage==2)ach('swamp');if(G.stage==4)ach('ruins')}
-function nextStage(){if(G.stage>=5){finish(true);return}
+ toast(`${stg().n}: уровень пройден!`,1);if(!G.hitStage)ach('clean');if(G.stage==2)ach('swamp');if(G.stage==4)ach('ruins');if(G.stage==5)ach('dawn');if(G.stage==10)ach('bastion')}
+function nextStage(){if(G.stage>=NS){finish(true);return}
  G.stage++;setupStage();G.p.hp=Math.min(maxHp(),G.p.hp+maxHp()*.3);saveGame(1);st='stagescr';clearKeys();const s=stg();
- show(`<div class="eyebrow">Уровень ${G.stage} из 5</div><h2>${s.n}</h2><p>${s.d}</p><div class="stats"><span>Убито<b>${G.kills}</b></span><span>Время<b>${fmt(G.t)}</b></span><span>Врагов впереди<b>${G.quota}</b></span></div><p>Огонёк подлечился на 30%.</p><button class="btn" data-act="go">В путь</button>`)}
+ show(`<div class="eyebrow">Уровень ${G.stage} из ${NS}</div><h2>${s.n}</h2><p>${s.d}</p><div class="stats"><span>Убито<b>${G.kills}</b></span><span>Время<b>${fmt(G.t)}</b></span><span>Врагов впереди<b>${G.quota}</b></span></div><p>Огонёк подлечился на 30%.</p><button class="btn" data-act="go">В путь</button>`)}
 
 const K={},joy={on:0,id:null,ox:0,oy:0,x:0,y:0,dx:0,dy:0};
 
@@ -557,7 +584,7 @@ function update(dt){
  const p=G.p,s=stg();G.t+=dt;G.stT+=dt;
  let mx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),my=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0);
  if(joy.on){mx+=joy.dx;my+=joy.dy}const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
- let sp=speed();if(G.W.some(w=>(w.x-p.x)**2+(w.y-p.y)**2<w.r*w.r))sp*=.55;if(inPool(p.x,p.y))sp*=.65;if(p.slow>0){p.slow-=dt;sp*=.6}
+ let sp=speed();if(G.W.some(w=>(w.x-p.x)**2+(w.y-p.y)**2<w.r*w.r))sp*=.55;if(inPool(p.x,p.y)){if(s.lava)playerHit(Math.round(maxHp()*.06));else sp*=.65}if(p.slow>0){p.slow-=dt;sp*=.6}
  const tvx=mx*sp,tvy=my*sp,k=Math.min(1,dt*(s.ice?2.6:14));p.vx+=(tvx-p.vx)*k;p.vy+=(tvy-p.vy)*k;
  p.x+=p.vx*dt;p.y+=p.vy*dt;collide(p);p.mx+=(mx-p.mx)*Math.min(1,dt*8);
  p.inv-=dt;p.hp=Math.min(maxHp(),p.hp+.6*L('wick')*dt);
@@ -565,11 +592,11 @@ function update(dt){
 
  // spawning & stage flow
  if(!G.clearT&&G.toSpawn>0&&(G.spawnT-=dt)<=0){const alive=G.E.reduce((n,e)=>n+(!e.sum&&!e.dead?1:0),0);
-  if(alive<s.cap){G.spawnT=s.int*(.7+R()*.6);const n=Math.min(G.toSpawn,1+(R()<.35?1:0)+(G.stage>3&&R()<.3?1:0));for(let i=0;i<n;i++){const[x,y]=edgePos();spawn(pickType(),x,y);G.toSpawn--}}else G.spawnT=.3}
+  if(alive<s.cap){G.spawnT=s.int*(.7+R()*.6);const n=Math.min(G.toSpawn,1+(R()<.35?1:0)+(G.stage>3&&R()<.3?1:0)+(G.stage>9&&R()<.25?1:0));for(let i=0;i<n;i++){const[x,y]=edgePos();spawn(pickType(),x,y);G.toSpawn--}}else G.spawnT=.3}
  if(!G.chestDone&&G.killed>=G.quota/2){G.chestDone=1;const a=R()*TAU;drop(p.x+Math.cos(a)*300,p.y+Math.sin(a)*300,'chest');toast('Где-то рядом сундук');sfx('warn')}
- if(!G.evDone&&G.killed>=G.quota*.6&&(G.stage==3||G.stage==5)){G.evDone=1;circle('moth',24);toast('Рой мотыльков!');sfx('warn')}
- if(!G.clearT&&G.killed>=G.quota){if(s.boss&&!G.bossSp){G.bossSp=1;const[x,y]=edgePos();G.boss=spawn(s.boss,x,y,true);toast(ET[s.boss].n+(s.boss=='queen'?' прилетела':' пробудился'),1);sfx('boss');G.shake=.3}
-  else if(!s.boss||!G.boss)stageClear()}
+ if(!G.evDone&&G.killed>=G.quota*.6&&s.ev){G.evDone=1;circle(s.ev[0],s.ev[1]);toast(s.ev[2]);sfx('warn')}
+ if(!G.clearT&&G.killed>=G.quota){const bk=s.boss&&ET[s.boss]?s.boss:null;if(bk&&!G.bossSp){G.bossSp=1;const[x,y]=edgePos();G.boss=spawn(bk,x,y,true);toast(ET[bk].n+(bk=='queen'?' прилетела':' пробудился'),1);sfx('boss');G.shake=.3}
+  else if(!bk||!G.boss)stageClear()}
  if(G.clearT>0&&(G.clearT-=dt)<=0){G.clearT=0;nextStage();return}
 
  // weapons
@@ -662,7 +689,7 @@ function ambient(dt){const p=G.p;
  if(st!='dead'&&AMB.length<60&&R()<dt*30)AMB.push({x:p.x+(R()-.5)*8,y:p.y-14,vx:(R()-.5)*20-p.mx*30,vy:-30-R()*40,t:.6+R()*.6,m:R()});
  for(const q of AMB){q.x+=q.vx*dt+Math.sin(A*6+q.m*9)*.3;q.y+=q.vy*dt;q.t-=dt}for(let i=AMB.length-1;i>=0;i--)if(AMB[i].t<=0)AMB.splice(i,1);
  const ddx=lastP?p.x-lastP[0]:0,ddy=lastP?p.y-lastP[1]:0;lastP=[p.x,p.y];
- if(stg().snow){while(SN.length<110)SN.push({x:R()*W,y:R()*H,v:30+R()*50,z:.5+R()});for(const f of SN){f.x+=(-ddx*f.z)+Math.sin(A+f.v)*10*dt;f.y+=f.v*dt-ddy*f.z;f.x=(f.x%W+W)%W;f.y=(f.y%H+H)%H}}
+ const sa=stg();if(sa.snow||sa.ash){while(SN.length<110)SN.push({x:R()*W,y:R()*H,v:30+R()*50,z:.5+R()});for(const f of SN){f.x+=(-ddx*f.z)+Math.sin(A+f.v)*10*dt;f.y+=f.v*dt*(sa.ash?-.45:1)-ddy*f.z;f.x=(f.x%W+W)%W;f.y=(f.y%H+H)%H}}
 }
 
 // ================= DRAW =================
@@ -674,20 +701,24 @@ const grounds={};
 function ground(i){if(grounds[i])return grounds[i];const lk=LOOK[i],o=document.createElement('canvas'),S=256;o.width=o.height=S;const g=o.getContext('2d');g.fillStyle=lk.bg;g.fillRect(0,0,S,S);
  for(let n=0;n<260;n++){const x=R()*S,y=R()*S,r=4+R()*30,a=R()*.09,sp=lk.spots[n%3],col=`rgba(${sp[0]},${sp[1]},${sp[2]},${a*(n%3==1?3:2)})`;
   for(const dx of[-S,0,S])for(const dy of[-S,0,S]){const gr=g.createRadialGradient(x+dx,y+dy,0,x+dx,y+dy,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x+dx-r,y+dy-r,r*2,r*2)}}
- if(i==3){g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=2;for(let k=0;k<=S;k+=64){g.beginPath();g.moveTo(k,0);g.lineTo(k,S);g.moveTo(0,k);g.lineTo(S,k);g.stroke()}}
+ if(lk.tiles||i==3){g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=2;for(let k=0;k<=S;k+=64){g.beginPath();g.moveTo(k,0);g.lineTo(k,S);g.moveTo(0,k);g.lineTo(S,k);g.stroke()}}
  return grounds[i]=c.createPattern(o,'repeat')}
 function cells(f,pad=1){const p=G.p,x0=Math.floor((p.x-W/2)/OS)-pad,x1=Math.floor((p.x+W/2)/OS)+pad,y0=Math.floor((p.y-H/2)/OS)-pad,y1=Math.floor((p.y+H/2)/OS)+pad;
  for(let i=x0;i<=x1;i++)for(let j=y0;j<=y1;j++)f(i,j,i*OS,j*OS)}
 function decor(){const p=G.p,lk=look(),si=G.stage;c.fillStyle=ground(si-1);c.fillRect(p.x-W/2-20,p.y-H/2-20,W+40,H+40);
  for(const f of G.FX)if(f.k=='scorch'){c.fillStyle=`rgba(0,0,0,${.45*(1-f.t/f.d)})`;c.beginPath();c.arc(f.x,f.y,f.r,0,TAU);c.fill()}
- if(si==2)cells((i,j)=>{const pl=poolAt(i,j);if(!pl)return;c.fillStyle='#0a1e1d';c.beginPath();c.ellipse(pl.x,pl.y,pl.rx,pl.ry,0,0,TAU);c.fill();
+ const sd=stg();
+ if(sd.lava)cells((i,j)=>{const pl=poolAt(i,j);if(!pl)return;c.fillStyle='#2a0d06';c.beginPath();c.ellipse(pl.x,pl.y,pl.rx+6,pl.ry+5,0,0,TAU);c.fill();
+  const lg=c.createRadialGradient(pl.x,pl.y,2,pl.x,pl.y,pl.rx);lg.addColorStop(0,'#ffcf5a');lg.addColorStop(.5,'#ff6a1a');lg.addColorStop(1,'#7a1a08');c.fillStyle=lg;c.beginPath();c.ellipse(pl.x,pl.y,pl.rx,pl.ry,0,0,TAU);c.fill();
+  c.fillStyle='rgba(40,12,6,.55)';for(let k=0;k<3;k++){c.beginPath();c.ellipse(pl.x+(hsh(i,j,94+k)-.5)*pl.rx,pl.y+(hsh(i,j,97+k)-.5)*pl.ry,6+k*3+Math.sin(A+k+i)*2,3+k,k,0,TAU);c.fill()}});
+ if(sd.obst=='swamp')cells((i,j)=>{const pl=poolAt(i,j);if(!pl)return;c.fillStyle='#0a1e1d';c.beginPath();c.ellipse(pl.x,pl.y,pl.rx,pl.ry,0,0,TAU);c.fill();
   c.fillStyle='rgba(80,140,130,.18)';c.beginPath();c.ellipse(pl.x-pl.rx*.2,pl.y-pl.ry*.3,pl.rx*.5,pl.ry*.25,0,0,TAU);c.fill();
   c.strokeStyle='rgba(120,180,160,.12)';c.lineWidth=1;c.beginPath();c.ellipse(pl.x,pl.y,pl.rx*(.6+.3*((A*.3+i)%1)),pl.ry*(.6+.3*((A*.3+i)%1)),0,0,TAU);c.stroke()});
  c.lineWidth=1.5;c.lineCap='round';
  if(lk.grass)for(const[col,off]of[[lk.grass[0],0],[lk.grass[1],1]]){c.strokeStyle=col;c.beginPath();
   cells((i,j,bx,by)=>{for(let k=off;k<5;k+=2){const x=bx+hsh(i,j,k)*OS,y=by+hsh(j,i,k+9)*OS,sw=Math.sin(A*1.5+x*.02)*1.5;c.moveTo(x,y);c.lineTo(x-3+sw,y-7);c.moveTo(x,y);c.lineTo(x+1+sw,y-10);c.moveTo(x,y);c.lineTo(x+4+sw,y-6)}});c.stroke()}
- if(si==3)cells((i,j,bx,by)=>{for(let k=0;k<2;k++){const x=bx+hsh(i,j,k+50)*OS,y=by+hsh(i,j,k+60)*OS;c.fillStyle='rgba(235,245,255,.12)';c.beginPath();c.ellipse(x,y,20+k*10,7,0,0,TAU);c.fill()}});
- if(si==5){c.strokeStyle='#1b1124';c.lineWidth=3;c.beginPath();cells((i,j,bx,by)=>{if(hsh(i,j,70)<.5)return;const x=bx+hsh(i,j,71)*OS,y=by+hsh(i,j,72)*OS;c.moveTo(x,y);c.bezierCurveTo(x+30,y-20,x+50,y+20,x+80,y+5)});c.stroke()}
+ if(sd.snow)cells((i,j,bx,by)=>{for(let k=0;k<2;k++){const x=bx+hsh(i,j,k+50)*OS,y=by+hsh(i,j,k+60)*OS;c.fillStyle=lk.frost?'rgba(170,215,245,.14)':'rgba(235,245,255,.12)';c.beginPath();c.ellipse(x,y,20+k*10,7,0,0,TAU);c.fill()}});
+ if(sd.obst=='root'){c.strokeStyle=sd.ash?'#1e1410':'#1b1124';c.lineWidth=3;c.beginPath();cells((i,j,bx,by)=>{if(hsh(i,j,70)<.5)return;const x=bx+hsh(i,j,71)*OS,y=by+hsh(i,j,72)*OS;c.moveTo(x,y);c.bezierCurveTo(x+30,y-20,x+50,y+20,x+80,y+5)});c.stroke()}
  cells((i,j,bx,by)=>{const r=hsh(i,j,121+si),x=bx+hsh(i,j,122)*OS,y=by+hsh(i,j,123)*OS;
   if(r<.12){c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x+3,y+4,10+r*40,6+r*24,r*9,0,TAU);c.fill();c.fillStyle=lk.stone[0];c.beginPath();c.ellipse(x,y,9+r*40,6+r*24,r*9,0,TAU);c.fill();
    c.fillStyle=lk.stone[1];c.beginPath();c.ellipse(x-2,y-2,5+r*20,3+r*12,r*9,0,TAU);c.fill()}
@@ -697,6 +728,16 @@ function decor(){const p=G.p,lk=look(),si=G.stage;c.fillStyle=ground(si-1);c.fil
  cells((i,j)=>{const o=obsAt(i,j);if(o)obsBase(o)});
 }
 function obsBase(o){
+ if(o.k=='grave'){const s=o.r;c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(o.x+5,o.y+s*.9,s*1.1,s*.4,0,0,TAU);c.fill();c.fillStyle='#1d1f1a';c.beginPath();c.ellipse(o.x,o.y+s*.9,s*1.3,s*.45,0,0,TAU);c.fill();
+  c.save();c.translate(o.x,o.y);c.rotate(o.tilt);const g=c.createLinearGradient(-s,-s*1.6,s,s);g.addColorStop(0,'#77786f');g.addColorStop(1,'#3a3b36');c.fillStyle=g;
+  if(o.cross){c.fillRect(-s*.25,-s*1.7,s*.5,s*2.6);c.fillRect(-s*.8,-s*1.15,s*1.6,s*.45)}else{c.beginPath();c.moveTo(-s*.8,s*.9);c.lineTo(-s*.8,-s*.7);c.arc(0,-s*.7,s*.8,Math.PI,0);c.lineTo(s*.8,s*.9);c.closePath();c.fill();
+  c.strokeStyle='rgba(20,20,18,.7)';c.lineWidth=1.5;c.beginPath();c.moveTo(-s*.35,-s*.6);c.lineTo(s*.35,-s*.6);c.moveTo(-s*.35,-s*.25);c.lineTo(s*.25,-s*.25);c.stroke()}
+  c.fillStyle='#3e5a36';c.beginPath();c.ellipse(s*.3,s*.8,s*.45,s*.15,0,0,TAU);c.fill();c.restore();return}
+ if(o.k=='crystal'){const cl=look().cry||['#9ad0ff','#2a4a7a'];c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(o.x+6,o.y+o.r*.6,o.r*1.2,o.r*.5,0,0,TAU);c.fill();
+  for(let n=0;n<o.n;n++){const a=o.a+n/o.n*TAU,len=o.r*(1.1+.5*((n*.37+o.a)%1)),w=o.r*.32,bx=o.x+Math.cos(a)*o.r*.25,by=o.y+Math.sin(a)*o.r*.25,tx=bx+Math.cos(a)*len*.6,ty=by-len;
+   c.fillStyle=cl[1];c.beginPath();c.moveTo(bx-w,by);c.lineTo(tx,ty);c.lineTo(bx+w,by);c.closePath();c.fill();c.fillStyle=cl[0];c.globalAlpha=.75;c.beginPath();c.moveTo(bx-w*.2,by);c.lineTo(tx,ty);c.lineTo(bx+w,by);c.closePath();c.fill();c.globalAlpha=1}return}
+ if(o.k=='shroom'){c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(o.x+8,o.y+8,o.cr*.7,o.cr*.5,0,0,TAU);c.fill();c.fillStyle='#cfc7b0';c.beginPath();c.ellipse(o.x,o.y,o.r,o.r*.85,0,0,TAU);c.fill();
+  c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.arc(o.x+o.r*.3,o.y+o.r*.2,o.r*.6,0,TAU);c.fill();return}
  if(o.k=='pillar'){const s=o.r;c.fillStyle='rgba(0,0,0,.45)';c.fillRect(o.x-s+7,o.y-s+9,s*2,s*2);
   const g=c.createLinearGradient(o.x-s,o.y-s,o.x+s,o.y+s);g.addColorStop(0,'#756b5e');g.addColorStop(1,'#3a352f');c.fillStyle=g;c.beginPath();if(c.roundRect)c.roundRect(o.x-s,o.y-s,s*2,s*2,4);else c.rect(o.x-s,o.y-s,s*2,s*2);c.fill();
   c.strokeStyle='#26221e';c.lineWidth=2;c.stroke();c.fillStyle='rgba(255,240,220,.12)';c.fillRect(o.x-s+3,o.y-s+3,s*2-6,4);
@@ -708,7 +749,9 @@ function obsBase(o){
  if(o.k=='root'||o.k=='swamp'){c.strokeStyle=col;c.lineCap='round';for(let n=0;n<6;n++){const a=n/6*TAU+o.x*.01;c.lineWidth=5-n*.4;c.beginPath();c.moveTo(o.x,o.y);
   c.quadraticCurveTo(o.x+Math.cos(a+.4)*o.r*2,o.y+Math.sin(a+.4)*o.r*2,o.x+Math.cos(a)*o.r*3.4,o.y+Math.sin(a)*o.r*3.4);c.stroke()}}
  c.fillStyle=col;c.beginPath();c.arc(o.x,o.y,o.r,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.06)';c.beginPath();c.arc(o.x-o.r*.3,o.y-o.r*.3,o.r*.45,0,TAU);c.fill()}
-function canopies(){const lk=look();cells((i,j)=>{const o=obsAt(i,j);if(!o||(o.k!='tree'&&o.k!='pine'))return;const sw=Math.sin(A*.8+i*3+j)*2,rr=o.cr;c.globalAlpha=Math.hypot(o.x-G.p.x,o.y-G.p.y)<rr+14?.35:.88;
+function canopies(){const lk=look();cells((i,j)=>{const o=obsAt(i,j);if(o&&o.k=='shroom'){const sc=lk.shroom||['#6a4aa8','#e0b0ff'],rr=o.cr*.75,sw=Math.sin(A*.6+i*2+j);c.globalAlpha=Math.hypot(o.x-G.p.x,o.y-G.p.y)<rr+14?.4:.92;
+  c.fillStyle=sc[0];c.beginPath();c.ellipse(o.x+sw,o.y-o.r*1.2,rr,rr*.8,0,0,TAU);c.fill();c.fillStyle=sc[1];c.globalAlpha*=.8;for(let k=0;k<5;k++){c.beginPath();c.arc(o.x+sw+Math.cos(k*1.7+i)*rr*.55,o.y-o.r*1.2+Math.sin(k*2.3+j)*rr*.45,2+k%3,0,TAU);c.fill()}c.globalAlpha=1;return}
+ if(!o||(o.k!='tree'&&o.k!='pine'))return;const sw=Math.sin(A*.8+i*3+j)*2,rr=o.cr;c.globalAlpha=Math.hypot(o.x-G.p.x,o.y-G.p.y)<rr+14?.35:.88;
  for(const[k,s]of[[0,1],[1,.78],[2,.55],[3,.3]]){c.fillStyle=lk.cap[k];c.beginPath();const pts=o.k=='pine'?16:10;
   for(let n=0;n<=pts;n++){const a=n/pts*TAU,q=rr*s*(o.k=='pine'?(n%2?.72:1):1+.08*Math.sin(a*3+i+k));c.lineTo(o.x-rr*.12*k+sw*k*.4+Math.cos(a)*q,o.y-rr*.12*k+Math.sin(a)*q)}c.fill()}
  c.globalAlpha=1})}
@@ -780,8 +823,11 @@ function draw(){
  for(const e of G.E)eyes(e);
  c.globalCompositeOperation='lighter';
  dg(p.x,p.y,lr*.55,hexA(HR().fl[1]),.12);
- cells((i,j,bx,by)=>{const r=hsh(i,j,121+G.stage);if(r>.3&&r<.37&&G.stage!=4){const x=bx+hsh(i,j,125)*OS,y=by+hsh(i,j,126)*OS,f=.3+.15*Math.sin(A*2+i+j);for(let k=0;k<3;k++)dg(x+k*7-7,y+(k%2)*5,12,look().glow,f)}
-  const o=G.stage==4&&obsAt(i,j);if(o&&o.fire)dg(o.x,o.y,70+Math.sin(A*9+i)*6,'rgba(255,140,50,1)',.55)});
+ cells((i,j,bx,by)=>{const r=hsh(i,j,121+G.stage);if(r>.3&&r<.37&&s.obst!='pillar'){const x=bx+hsh(i,j,125)*OS,y=by+hsh(i,j,126)*OS,f=.3+.15*Math.sin(A*2+i+j);for(let k=0;k<3;k++)dg(x+k*7-7,y+(k%2)*5,12,look().glow,f)}
+  const o=obsAt(i,j);if(o&&o.fire)dg(o.x,o.y,70+Math.sin(A*9+i)*6,'rgba(255,140,50,1)',.55);
+  else if(o&&o.k=='shroom')dg(o.x,o.y-o.r*1.2,o.cr*1.3,look().glow,.22+.06*Math.sin(A*1.5+i+j));
+  else if(o&&o.k=='crystal')dg(o.x,o.y-o.r*.6,o.r*3,look().glow,.3+.1*Math.sin(A*2+i*3+j));
+  if(s.lava){const pl=poolAt(i,j);if(pl)dg(pl.x,pl.y,pl.rx*1.6,'rgba(255,100,30,1)',.35+.08*Math.sin(A*3+i+j))}});
  for(const f of FF){const a=.5+.5*Math.sin(A*2.5+f.ph);dg(f.x,f.y,9,'rgba(200,255,120,1)',a*.8)}
  for(const it of G.I){const a=.5+.3*Math.sin(A*5);dg(it.x,it.y,it.k=='chest'?40:26,it.k=='potion'?'rgba(255,60,90,1)':it.k=='magnet'?'rgba(255,90,90,1)':it.k=='bomb'?'rgba(255,200,120,1)':'rgba(255,211,107,1)',a)}
  for(const f of G.F)dg(f.x,f.y,10+16*f.t/1.4,'rgba(255,90,30,1)',.55*f.t/1.4);
@@ -817,6 +863,7 @@ function draw(){
  for(const n of G.N){c.globalAlpha=n.t/.6;c.strokeText(n.v,n.x,n.y);c.fillStyle='#ffecd2';c.fillText(n.v,n.x,n.y)}c.globalAlpha=1;
  c.restore();
  if(s.snow){c.fillStyle='rgba(235,245,255,.75)';for(const f of SN){c.beginPath();c.arc(f.x,f.y,f.z*1.3,0,TAU);c.fill()}}
+ if(s.ash){for(const f of SN){c.fillStyle=Math.sin(A*2+f.v)>.6?'rgba(255,130,50,.8)':'rgba(150,140,135,.55)';c.fillRect(f.x,f.y,f.z*2,f.z*2)}}
  const playing=st=='play'||st=='pause'||st=='levelup';
  const low=playing?clamp(1-p.hp/maxHp()/.35,0,1)*(.6+.4*Math.sin(A*5)):0,hv=Math.max(low*.5,G.hurtA);
  if(hv>0){const v=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(180,20,10,0)');v.addColorStop(1,`rgba(180,20,10,${hv*.6})`);c.fillStyle=v;c.fillRect(0,0,W,H)}
@@ -868,7 +915,7 @@ function boardHTML(n){
  if(boardState=='loading'&&!board.length)return '<p>Загружаем таблицу…</p>';
  if(boardState=='err'&&!board.length)return '<p>Не удалось загрузить таблицу. Проверьте интернет и нажмите «Обновить».</p>';
  const rows=board.slice(0,n);if(!rows.length)return '<p>Пока пусто. Станьте первым!</p>';const me=NAME.toLowerCase();
- return `<table class="tbl lbt"><thead><tr><th>#</th><th>Имя</th><th>Герой</th><th>Очки</th><th>Дошёл до</th><th>Убито</th><th>Время</th></tr></thead><tbody>${rows.map((r,i)=>{const st2=STAGES[clamp((+r.stage||1)-1,0,4)];
+ return `<table class="tbl lbt"><thead><tr><th>#</th><th>Имя</th><th>Герой</th><th>Очки</th><th>Дошёл до</th><th>Убито</th><th>Время</th></tr></thead><tbody>${rows.map((r,i)=>{const st2=STAGES[clamp((+r.stage||1)-1,0,NS-1)];
   return `<tr${String(r.name).toLowerCase()==me?' class="me"':''}><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc((HEROES[r.hero]||HEROES.ember).n)}</td><td>${(+r.score)|0}</td><td>${r.won?'<span class="dawn">рассвет</span>':esc(st2.n)}</td><td>${(+r.kills)|0}</td><td>${fmt(+r.seconds||0)}</td></tr>`}).join('')}</tbody></table>`}
 function renderBoard(){$('#lb').innerHTML=boardHTML(50);
  const md=LB.mode=='daily'?'Ежедневный забег за '+new Date().toLocaleDateString('ru-RU')+'. ':'';
@@ -898,7 +945,7 @@ function show(h,soft){ov.className='ov'+(soft?' soft':'');ov.innerHTML=`<div cla
 function hide(){ov.hidden=true;ov.innerHTML=''}
 const best=()=>runs.reduce((m,r)=>r.mode=='main'?Math.max(m,r.score):m,0);
 function menu(){st='menu';ret='menu';const s=loadSave();
- show(`<h2 class="big">Последний Огонёк</h2><p>Пять уровней ночного леса. Огонёк атакует сам: уворачивайтесь, собирайте угольки и выбирайте усиления.</p>
+ show(`<h2 class="big">Последний Огонёк</h2><p>15 уровней ночного леса. Огонёк атакует сам: уворачивайтесь, собирайте угольки и выбирайте усиления.</p>
  <div class="menu"><label class="nm"><span>Имя для таблицы рекордов</span><input id="nm" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="Например, Искорка" value="${esc(NAME)}"></label>
  <p class="nmerr" id="nmerr" hidden>От 2 до 16 символов: буквы, цифры, пробел, _ . -</p>
  ${s?`<button class="btn" data-act="cont">Продолжить<small>${esc(HEROES[s.hero].n)} · уровень ${s.stage} · ${fmt(s.t)}${s.mode!='main'?' · ежедневный':''}</small></button>`:''}
@@ -928,7 +975,7 @@ function settings(){sub(`<h2>Настройки</h2><div class="set">
  <label class="tg"><input type="checkbox" data-set="shake"${SET.shake?' checked':''}> Тряска экрана</label>
  <label class="tg"><input type="checkbox" data-set="nums"${SET.nums?' checked':''}> Числа урона</label></div>`)}
 function help(){sub(`<h2>Как играть</h2><ul class="help">
- <li><b>Цель.</b> Пройти 5 уровней. На каждом нужно победить определённое число врагов, на 3-м и 5-м в конце ждёт босс.</li>
+ <li><b>Цель.</b> Пройти 15 уровней. На каждом нужно победить определённое число врагов, на 3-м, 5-м, 10-м и 15-м в конце ждёт босс.</li>
  <li><b>Движение.</b> WASD или стрелки; на телефоне ведите пальцем по полю. Огонёк атакует сам.</li>
  <li><b>Угольки.</b> Дают опыт и копятся в Очаге для вечных улучшений.</li>
  <li><b>Усиления.</b> Новый ранг даёт выбор из 3 карточек (с Удачей из 4). R — переброс, если он есть.</li>
@@ -956,11 +1003,11 @@ function pause(){if(st!='play')return;st='pause';ret='pause';clearKeys();saveGam
  <button class="btn ghost" data-act="tomenu">Выйти в меню</button></div>`)}
 function finish(won){st=won?'win':'dead';G.won=!!won;G.over=1;store.del(SAVE);clearKeys();sfx(won?'win':'lose');
  const sc=score(),old=best(),rec=G.mode=='main'&&sc>old;META.coins+=G.coins;META.total+=G.coins;if(META.total>=1000)ach('rich');
- if(won){ach('dawn');if(G.mode!='main')ach('daily')}saveMeta();
+ if(won){ach('dawn');ach('sunrise');if(G.mode!='main')ach('daily')}saveMeta();
  runs.push({n:NAME,mode:G.mode,hero:G.hero,score:sc,stage:G.stage,k:G.kills,t:Math.floor(G.t),l:G.p.lvl,won:!!won,d:new Date().toLocaleDateString('ru-RU')});
  runs.sort((a,b)=>b.score-a.score);runs=runs.slice(0,40);store.set('ogonek-runs2',runs);
  if(!won)burst(G.p.x,G.p.y,'#ff8a2a',40,220);
- show(`<h2>${won?'Рассвет!':'Огонёк погас'}</h2><p>${won?'Пожиратель тьмы повержен, над лесом встаёт солнце.':rec?'Новый рекорд. Тени всё же добрались до вас.':`Тени добрались до вас на уровне «${stg().n}».`}</p>
+ show(`<h2>${won?'Рассвет!':'Огонёк погас'}</h2><p>${won?'Бездна отступила, над лесом встаёт солнце.':rec?'Новый рекорд. Тени всё же добрались до вас.':`Тени добрались до вас на уровне «${stg().n}».`}</p>
  <div class="stats"><span>Очки<b>${sc}</b></span><span>Дошёл до<b>${won?'конца':stg().n}</b></span><span>Убито<b>${G.kills}</b></span><span>Время<b>${fmt(G.t)}</b></span><span>В Очаг<b>+${G.coins}</b></span></div>
  <p class="sendst" id="sendst"></p><button class="btn" data-act="${G.mode=='main'?'campaign':'dailyscr'}">Ещё раз</button><button class="btn ghost" data-act="tomenu">В меню</button>`);
  sendRun({name:NAME,mode:G.mode,hero:G.hero,score:sc,stage:G.stage,kills:G.kills,seconds:Math.floor(G.t),level:G.p.lvl,won:!!won})}
@@ -1002,7 +1049,7 @@ const up=e=>{if(e.pointerId===joy.id){joy.on=0;joy.dx=joy.dy=0}};cv.addEventList
 
 // page reference sections
 $('#sk').innerHTML=Object.entries(SK).map(([k,s])=>`<div style="--c:${s.col}"><span class="ic">${ico(k)}</span><h3>${s.n}<small>${s.kind}</small></h3><p>${s.evo?s.d():s.d(1)+'. На 5 ур.: '+s.d(5)}</p></div>`).join('');
-$('#lvl').innerHTML=STAGES.map((s,i)=>`<li><span>${i+1}</span><div><b>${s.n}</b> <span class="k">· ${s.q} врагов${s.boss?' и '+ET[s.boss].n:''}. ${s.d}</span></div></li>`).join('');
+$('#lvl').innerHTML=STAGES.map((s,i)=>`<li><span>${i+1}</span><div><b>${s.n}</b> <span class="k">· ${s.q} врагов${s.boss&&ET[s.boss]?' и '+ET[s.boss].n:''}. ${s.d}</span></div></li>`).join('');
 $('#heroes').innerHTML=Object.values(HEROES).map(h=>`<li><b>${h.n}</b> <span class="k">${h.d}${h.unlock?' Открывается: '+ACH.find(a=>a.id==h.unlock).d.split('.')[0].toLowerCase()+'.':''}</span></li>`).join('');
 
 let last=performance.now();
