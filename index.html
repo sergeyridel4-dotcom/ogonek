@@ -234,15 +234,15 @@ const HEAL={n:'Тёплый уголь',col:'#ff8a7a',kind:'лечение',d:()
 const HEROES={
  ember:{n:'Огонёк',d:'Сбалансированный. Начинает с Искрой.',start:{spark:1},hp:1,spd:1,dmg:1,light:1,fl:['#ff4d0f','#ff8a2a','#ff9a2a','#ffc65a','#ffe6a8','#fffaf0']},
  candle:{n:'Свеча',d:'+40% здоровья, −10% скорости. Начинает с Искрой и Фитилём.',start:{spark:1,wick:1},hp:1.4,spd:.9,dmg:1,light:1,unlock:'swamp',fl:['#ff9a2a','#ffd36b','#ffe7a0','#fff3c8','#fffaf0','#ffffff']},
- lamp:{n:'Лампада',d:'Свет шире на 25%. Начинает с Кольцом пламени.',start:{ring:1},hp:1,spd:1,dmg:1,light:1.25,unlock:'hunter',fl:['#1f6fff','#4aa3ff','#6fc0ff','#a8dcff','#dff3ff','#ffffff']},
+ lamp:{n:'Лампада',d:'Свет шире на 25%, Кольцо пламени шире. Начинает с Кольцом пламени.',start:{ring:1},hp:1,spd:1,dmg:1,light:1.25,unlock:'hunter',fl:['#1f6fff','#4aa3ff','#6fc0ff','#a8dcff','#dff3ff','#ffffff']},
  match:{n:'Спичка',d:'+25% скорости и +15% урона, но −30% здоровья.',start:{spark:1},hp:.7,spd:1.25,dmg:1.15,light:1,unlock:'ruins',fl:['#c41d14','#ff4a2a','#ff6a3d','#ff9a5a','#ffd0a8','#fff2e6']}
 };
 const STAGES=[
- {n:'Опушка',d:'Знакомый лес. Тени только просыпаются.',q:60,types:{shade:7,moth:3},hp:1,cap:40,int:.6,obst:'tree',dark:.82},
- {n:'Болото',d:'Туман и вязкая трясина. Пауки плетут сети, ведьмины огоньки стреляют издалека.',q:100,types:{shade:4,moth:2,spider:2,wisp:2},hp:1.7,cap:50,int:.5,obst:'swamp',dark:.84,fog:1},
- {n:'Снежный лес',d:'Лёд скользит под ногами, из метели пикируют вороны. В конце ждёт Королева мотыльков.',q:140,types:{shade:3,moth:2,crow:3,golem:1},hp:2.5,cap:60,int:.42,obst:'pine',dark:.78,snow:1,ice:1,boss:'queen'},
- {n:'Руины',d:'Каменные колонны, жаровни и двойники, повторяющие ваши шаги.',q:180,types:{golem:2,wisp:2,spider:2,double:2,shade:2,crow:1},hp:3.4,cap:70,int:.36,obst:'pillar',dark:.84},
- {n:'Сердце тьмы',d:'Самая тёмная часть леса. Здесь живёт Пожиратель тьмы.',q:220,types:{shade:3,moth:2,spider:1,wisp:2,crow:2,golem:2,double:1},hp:4.4,cap:80,int:.3,obst:'root',dark:.9,boss:'boss'}
+ {n:'Опушка',d:'Знакомый лес. Тени только просыпаются.',q:80,types:{shade:7,moth:3},hp:1,cap:45,int:.5,obst:'tree',dark:.82},
+ {n:'Болото',d:'Туман и вязкая трясина. Пауки плетут сети, ведьмины огоньки стреляют издалека.',q:100,types:{shade:4,moth:2,spider:2,wisp:2},hp:2.1,cap:60,int:.4,obst:'swamp',dark:.84,fog:1},
+ {n:'Снежный лес',d:'Лёд скользит под ногами, из метели пикируют вороны. В конце ждёт Королева мотыльков.',q:140,types:{shade:4,moth:2,crow:2,golem:1},hp:3,cap:75,int:.33,obst:'pine',dark:.78,snow:1,ice:1,boss:'queen'},
+ {n:'Руины',d:'Каменные колонны, жаровни и двойники, повторяющие ваши шаги.',q:220,types:{golem:2,wisp:3,spider:2,double:3,moth:2,crow:2},hp:5.6,cap:105,int:.21,obst:'pillar',dark:.84},
+ {n:'Сердце тьмы',d:'Самая тёмная часть леса. Здесь живёт Пожиратель тьмы.',q:240,types:{shade:2,moth:3,spider:1,wisp:3,crow:3,golem:2,double:2},hp:7.2,cap:125,int:.19,obst:'root',dark:.9,boss:'boss'}
 ];
 const LOOK=[
  {bg:'#0c140f',spots:[[34,58,40],[0,0,0],[40,36,30]],grass:['#1a2c21','#24402e'],stone:['#252c28','#323b35'],glow:'rgba(110,220,200,1)',cap:['#0a120d','#0f1c14','#152619','#1c3222']},
@@ -259,8 +259,8 @@ const ET={
  wisp:{n:'Ведьмин огонёк',hp:18,spd:62,r:10,dmg:7,xp:2},
  crow:{n:'Ворон',hp:10,spd:0,r:10,dmg:12,xp:1},
  double:{n:'Двойник',hp:40,spd:40,r:12,dmg:14,xp:3},
- queen:{n:'Королева мотыльков',hp:1500,spd:70,r:34,dmg:25,xp:0,boss:1},
- boss:{n:'Пожиратель тьмы',hp:3400,spd:50,r:44,dmg:35,xp:0,boss:1}
+ queen:{n:'Королева мотыльков',hp:1100,spd:70,r:34,dmg:25,xp:0,boss:1},
+ boss:{n:'Пожиратель тьмы',hp:8500,spd:50,r:44,dmg:35,xp:0,boss:1}
 };
 const META_DEF={
  dmg:{n:'Жар',ic:'fire',col:'#ff6a3d',max:5,cost:[80,160,280,440,640],d:l=>`+${5*l}% к урону`},
@@ -352,7 +352,7 @@ addEventListener('pointerdown',audio,true);addEventListener('keydown',audio,true
 // ================= GAME STATE =================
 let st='menu',G,A=0,ret='menu',BOT=null;
 const stg=()=>STAGES[G.stage-1],look=()=>LOOK[G.stage-1],HR=()=>HEROES[G.hero];
-const need=l=>4+l*3+Math.floor(l*l*.3);
+const need=l=>5+l*4+Math.floor(l*l*.45);
 const L=k=>G.sk[k]||0;
 const mod=id=>G.mods.includes(id);
 const mlv=k=>G.mode=='main'?((BOT?BOT.lv:META.lv)[k]||0):0;
@@ -403,7 +403,7 @@ function pickType(){const t=stg().types;let s=0;for(const k in t)s+=t[k];let r=R
 function spawn(type,x,y,sum){
  const b=ET[type],s=stg(),prog=G.killed/Math.max(1,G.quota);
  const m=(b.boss?1:s.hp*(1+.4*prog))*(mod('tough')?1.4:1),hp=b.hp*m;
- const e={type,x,y,r:b.r,hp,mhp:hp,spd:b.spd*(mod('fast')?1.25:1)*(b.boss?1:1+.06*(G.stage-1)),dmg:Math.round(b.dmg*(1+.15*(G.stage-1))),xp:b.xp,
+ const e={type,x,y,r:b.r,hp,mhp:hp,spd:b.spd*(mod('fast')?1.25:1)*(b.boss?1:1+.16*(G.stage-1)),dmg:Math.round(b.dmg*(1+.35*(G.stage-1))),xp:b.xp,
   seed:R()*99,fl:0,rc:0,burn:0,bt:0,kx:0,ky:0,ch:0,chT:3,tm:type=='crow'?1.1:1+R()*2,sm:4,ph:0,vx:0,vy:0,sum:sum?1:0};
  G.E.push(e);return e}
 function edgePos(){const a=R()*TAU,d=Math.hypot(W,H)/2+40;return[G.p.x+Math.cos(a)*d,G.p.y+Math.sin(a)*d]}
@@ -455,7 +455,7 @@ function update(dt){
 
  // spawning & stage flow
  if(!G.clearT&&G.toSpawn>0&&(G.spawnT-=dt)<=0){const alive=G.E.reduce((n,e)=>n+(!e.sum&&!e.dead?1:0),0);
-  if(alive<s.cap){G.spawnT=s.int*(.7+R()*.6);const n=Math.min(G.toSpawn,1+(R()<.35?1:0)+(G.stage>3&&R()<.3?1:0));for(let i=0;i<n;i++){const[x,y]=edgePos();spawn(pickType(),x,y);G.toSpawn--}}else G.spawnT=.3}
+  if(alive<s.cap){G.spawnT=s.int*(.7+R()*.6);const n=Math.min(G.toSpawn,1+Math.floor((G.stage-1)/2)+(R()<.35?1:0));for(let i=0;i<n;i++){const[x,y]=edgePos();spawn(pickType(),x,y);G.toSpawn--}}else G.spawnT=.3}
  if(!G.chestDone&&G.killed>=G.quota/2){G.chestDone=1;const a=R()*TAU;drop(p.x+Math.cos(a)*300,p.y+Math.sin(a)*300,'chest');toast('Где-то рядом сундук');sfx('warn')}
  if(!G.evDone&&G.killed>=G.quota*.6&&(G.stage==3||G.stage==5)){G.evDone=1;circle('moth',24);toast('Рой мотыльков!');sfx('warn')}
  if(!G.clearT&&G.killed>=G.quota){if(s.boss&&!G.bossSp){G.bossSp=1;const[x,y]=edgePos();G.boss=spawn(s.boss,x,y,true);if(BOT)BOT.cur.st.b0=G.t;toast(ET[s.boss].n+(s.boss=='queen'?' прилетела':' пробудился'),1);sfx('boss');G.shake=.3}
@@ -482,7 +482,7 @@ function update(dt){
   G.FX.push({k:'boom',x:m.x,y:m.y,r:m.r,t:0,d:.5});G.FX.push({k:'scorch',x:m.x,y:m.y,r:m.r*.8,t:0,d:4});burst(m.x,m.y,'#ff7a36',22,260);sfx('boom');G.shake=Math.max(G.shake,.16)}
  G.M=G.M.filter(m=>!m.done);
  const lr=L('ring'),sun=L('sun');G.orbs=[];
- if(lr){const n=SK.ring.orbs(lr)+(sun?2:0),rad=SK.ring.rad(lr)+(sun?22:0);for(let i=0;i<n;i++){const a=G.t*2.6+i*TAU/n;G.orbs.push([p.x+Math.cos(a)*rad,p.y+Math.sin(a)*rad,a,rad])}}
+ if(lr){const n=SK.ring.orbs(lr)+(sun?2:0),rad=SK.ring.rad(lr)+(sun?22:0)+(G.hero=='lamp'?16:0);for(let i=0;i<n;i++){const a=G.t*2.6+i*TAU/n;G.orbs.push([p.x+Math.cos(a)*rad,p.y+Math.sin(a)*rad,a,rad])}}
  for(const b of G.P){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
   if(L('fire')&&(b.tr-=dt)<=0){b.tr=.07;G.F.push({x:b.x,y:b.y,t:1.4})}
   for(const e of G.E){if(e.dead||b.hit.has(e))continue;const r=e.r+5,dx=e.x-b.x,dy=e.y-b.y;
@@ -499,15 +499,18 @@ function update(dt){
   let vx=dx/d*e.spd,vy=dy/d*e.spd;
   if(e.type=='crow'){vx=vy=0;if(e.ph==0){if((e.tm-=dt)<=0){e.ph=1;e.vx=dx/d*390;e.vy=dy/d*390;e.tm=2.6;sfx('caw')}}
    else{vx=e.vx;vy=e.vy;if((e.tm-=dt)<=0){e.dead=1;if(!e.sum)G.toSpawn++;continue}}}
-  else if(e.type=='wisp'){const want=d>270?1:d<200?-1:0;vx=dx/d*e.spd*want-dy/d*30;vy=dy/d*e.spd*want+dx/d*30;if((e.tm-=dt)<=0){e.tm=2.4+R();shoot(e,1,0)}}
+  else if(e.type=='wisp'){const want=d>270?1:d<200?-.55:0;vx=dx/d*e.spd*want-dy/d*30;vy=dy/d*e.spd*want+dx/d*30;if((e.tm-=dt)<=0){e.tm=2.4+R();shoot(e,1,0)}}
   else if(e.type=='spider'){if((e.tm-=dt)<=0){e.tm=3.2;if(G.W.length<40)G.W.push({x:e.x,y:e.y,r:38,t:7})}}
   else if(e.type=='double'){vx=p.vx*.85+dx/d*35;vy=p.vy*.85+dy/d*35}
-  else if(e.type=='queen'){const a=Math.atan2(-dy,-dx)+dt*.7,rr=Math.max(170,d-dt*20);vx=(p.x+Math.cos(a)*rr-e.x)/dt*.2;vy=(p.y+Math.sin(a)*rr-e.y)/dt*.2;
+  else if(e.type=='queen'){const a=Math.atan2(-dy,-dx)+dt*.7,rr=Math.max(125,d-dt*30);vx=(p.x+Math.cos(a)*rr-e.x)/dt*.2;vy=(p.y+Math.sin(a)*rr-e.y)/dt*.2;
    if((e.tm-=dt)<=0){e.tm=5;for(let i=0;i<6;i++){const s2=spawn('moth',e.x+(R()-.5)*60,e.y+(R()-.5)*60,true);s2.hp=s2.mhp=8*stg().hp}}
    if((e.sm-=dt)<=0){e.sm=3;shoot(e,10,0,150)}}
-  else if(e.type=='boss'){if((e.chT-=dt)<=0){e.ch=.8;e.chT=e.hp<e.mhp/2?3:4.5}if(e.ch>0){e.ch-=dt;vx*=3.2;vy*=3.2;if(R()<.5)G.Q.push({x:e.x+(R()-.5)*60,y:e.y+(R()-.5)*60,vx:0,vy:-20,t:.6,col:'#7a3cff',r:3})}
-   if((e.tm-=dt)<=0){e.tm=6;for(let i=0;i<4;i++){const a=R()*TAU;spawn('shade',e.x+Math.cos(a)*70,e.y+Math.sin(a)*70,true)}}
-   if(e.hp<e.mhp/2&&(e.sm-=dt)<=0){e.sm=4;shoot(e,14,0,140)}}
+  else if(e.type=='boss'){const ph=e.hp>e.mhp*.66?1:e.hp>e.mhp*.33?2:3;if(ph!=e.phase){if(e.phase){toast(ph==2?'Пожиратель в ярости!':'Пожиратель обезумел!',1);sfx('boss');G.shake=.3}e.phase=ph}
+   if(e.prep>0){e.prep-=dt;vx=vy=0;if(e.prep<=0){e.ch=.8;e.cdx=dx/d;e.cdy=dy/d}}
+   else if((e.chT-=dt)<=0){e.prep=.55;e.chT=ph==1?4.5:ph==2?3.4:2.4}
+   if(e.ch>0){e.ch-=dt;vx=e.cdx*e.spd*4;vy=e.cdy*e.spd*4;if(R()<.5)G.Q.push({x:e.x+(R()-.5)*60,y:e.y+(R()-.5)*60,vx:0,vy:-20,t:.6,col:'#7a3cff',r:3})}
+   if((e.tm-=dt)<=0){e.tm=ph==3?4:6;for(let i=0;i<(ph==3?6:4);i++){const a=R()*TAU;spawn(ph==1?'shade':R()<.5?'double':'shade',e.x+Math.cos(a)*70,e.y+Math.sin(a)*70,true)}}
+   if(ph>1&&(e.sm-=dt)<=0){e.sm=ph==2?3.5:1.8;if(ph==2)shoot(e,14,0,150);else{const a0=A*2;for(let i=0;i<8;i++){const a=a0+i/8*TAU;G.EB.push({x:e.x,y:e.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,r:6,t:4.5,src:'boss',dmg:Math.round(e.dmg*.6),col:'rgba(220,120,255,1)'})}sfx('pew')}}}
   e.x+=(vx+e.kx)*dt;e.y+=(vy+e.ky)*dt;const kk=Math.pow(.01,dt);e.kx*=kk;e.ky*=kk;
   if(!boss&&e.type!='crow')collide(e);
   e.fl-=dt;e.rc-=dt;
@@ -673,7 +676,7 @@ function draw(){
  for(const f of FF){const a=.5+.5*Math.sin(A*2.5+f.ph);dg(f.x,f.y,9,'rgba(200,255,120,1)',a*.8)}
  for(const it of G.I){const a=.5+.3*Math.sin(A*5);dg(it.x,it.y,it.k=='chest'?40:26,it.k=='potion'?'rgba(255,60,90,1)':it.k=='magnet'?'rgba(255,90,90,1)':it.k=='bomb'?'rgba(255,200,120,1)':'rgba(255,211,107,1)',a)}
  for(const f of G.F)dg(f.x,f.y,10+16*f.t/1.4,'rgba(255,90,30,1)',.55*f.t/1.4);
- for(const e of G.E){if(e.burn>0)dg(e.x,e.y,e.r*1.6,'rgba(255,90,30,1)',.45);if(e.type=='wisp')dg(e.x,e.y,26,'rgba(120,255,190,1)',.55);if(e.type=='queen')dg(e.x,e.y,90,'rgba(230,120,220,1)',.25);
+ for(const e of G.E){if(e.burn>0)dg(e.x,e.y,e.r*1.6,'rgba(255,90,30,1)',.45);if(e.type=='wisp')dg(e.x,e.y,26,'rgba(120,255,190,1)',.55);if(e.type=='queen')dg(e.x,e.y,90,'rgba(230,120,220,1)',.25);if(e.type=='boss'&&e.prep>0)dg(e.x,e.y,e.r*2.6,'rgba(255,40,80,1)',.9-e.prep);
   if(e.type=='crow'&&e.ph==0&&e.tm<.7){c.strokeStyle=`rgba(255,80,60,${.5-e.tm*.6})`;c.lineWidth=2;c.setLineDash([8,8]);c.beginPath();c.moveTo(e.x,e.y);c.lineTo(G.p.x,G.p.y);c.stroke();c.setLineDash([])}}
  for(const b of G.EB)dg(b.x,b.y,16,b.col,1);
  for(const x of G.X)dg(x.x,x.y,(x.v>2?16:11)*(1+.15*Math.sin(A*6+x.x)),'rgba(255,120,40,1)',.85);
@@ -872,7 +875,7 @@ pb.addEventListener('click',()=>{if(BOT&&st=='play'){botStop();return}if(st=='pl
 
 
 // ================= TEST BOT =================
-function botInput(){const p=G.p,hp=p.hp/maxHp(),ranged=L('spark')||L('chain')||L('meteor'),want=ranged?320:SK.ring.rad(L('ring')||1)-15,mg=ranged?55:22;let fx=0,fy=0;
+function botInput(){const p=G.p,hp=p.hp/maxHp(),ranged=L('spark')||L('chain')||L('meteor'),want=ranged?320:SK.ring.rad(L('ring')||1)+(G.hero=='lamp'?16:0)-15,mg=ranged?55:22;let fx=0,fy=0;
  for(const e of G.E){const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,boss=ET[e.type].boss,R0=e.r+p.r+(boss?(ranged?150:60):mg);if(d>R0*2.5)continue;
   if(e.type=='crow'){if(e.ph==1||e.tm<.8){const vx=e.ph==1?e.vx:dx,vy=e.ph==1?e.vy:dy,vl=Math.hypot(vx,vy)||1,nx=-vy/vl,ny=vx/vl,side=Math.sign(dx*nx+dy*ny)||1;fx+=nx*side*4;fy+=ny*side*4}continue}
   const w=(boss?2.5:1)*Math.max(.6,e.dmg/10)*(R0/d)**2;fx+=dx/d*w;fy+=dy/d*w}
