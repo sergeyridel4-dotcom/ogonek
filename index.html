@@ -128,6 +128,8 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
 .lv li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:0 8px}
 .lv li span{color:var(--ember);font:700 18px Philosopher,serif}
 footer{color:var(--mute);font-size:13px;padding-top:0}
+.rep{max-width:760px;margin:0 auto 16px;text-align:left}.rep h3{font-size:20px;color:var(--gold);margin:16px 0 8px}.rep .tbl{max-width:none;margin:0}
+.set select{width:100%}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.card{padding:12px}.card .cn{font-size:18px}.set label{grid-template-columns:5.5em minmax(0,1fr) 2.6em}nav.top .wrap{gap:0 14px}nav.top .brand{font-size:17px}nav.top a{font-size:15px}nav.top a.pl{display:none}}
 </style>
@@ -172,7 +174,7 @@ footer{color:var(--mute);font-size:13px;padding-top:0}
     <div><h2>Скилы и эволюции</h2><div class="sk" id="sk"></div></div>
   </div>
 </div></section>
-<footer class="band"><div class="wrap">Игра сохраняется сама. Сохранение, Очаг, достижения и настройки хранятся в вашем браузере; в общую таблицу уходят только имя и итог забега.</div></footer>
+<footer class="band"><div class="wrap">Игра сохраняется сама. Сохранение, Очаг, достижения и настройки хранятся в вашем браузере; в общую таблицу уходят только имя и итог забега. <a class="lnk" href="#bot">Тестовый режим с ботом</a></div></footer>
 <script src="config.js"></script>
 <script>
 {
@@ -329,7 +331,7 @@ const SFX={
  ach:()=>{tone(1047,0,.6,'sine',.06);tone(1568,0,.8,'sine',.05,.12)},buy:()=>arp([660,880,1320],.2,.07,.05)
 };
 const sfxT={},TH={shoot:.06,hit:.05,kill:.045,pick:.035,pew:.08,caw:.15};
-function sfx(n){const a=AU.ctx;if(!a||a.state!='running'||!SET.sfx)return;const now=a.currentTime;if(TH[n]&&now-(sfxT[n]||0)<TH[n])return;sfxT[n]=now;
+function sfx(n){if(BOT)return;const a=AU.ctx;if(!a||a.state!='running'||!SET.sfx)return;const now=a.currentTime;if(TH[n]&&now-(sfxT[n]||0)<TH[n])return;sfxT[n]=now;
  if(n=='pick'){AU.combo=now-AU.lp<.4?AU.combo+1:0;AU.lp=now}SFX[n]()}
 function music(){const a=AU.ctx;if(!a||AU.pad)return;
  const g=a.createGain();g.gain.value=0;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=500;lp.Q.value=2;lp.connect(g);g.connect(AU.mus);AU.oscs=[];
@@ -348,12 +350,12 @@ function musicTick(){const a=AU.ctx;if(!a||!AU.pad||a.state!='running')return;co
 addEventListener('pointerdown',audio,true);addEventListener('keydown',audio,true);
 
 // ================= GAME STATE =================
-let st='menu',G,A=0,ret='menu';
+let st='menu',G,A=0,ret='menu',BOT=null;
 const stg=()=>STAGES[G.stage-1],look=()=>LOOK[G.stage-1],HR=()=>HEROES[G.hero];
 const need=l=>4+l*3+Math.floor(l*l*.3);
 const L=k=>G.sk[k]||0;
 const mod=id=>G.mods.includes(id);
-const mlv=k=>G.mode=='main'?(META.lv[k]||0):0;
+const mlv=k=>G.mode=='main'?((BOT?BOT.lv:META.lv)[k]||0):0;
 const maxHp=()=>(100*HR().hp+10*mlv('hp'))*(1+.2*L('wick'))*(mod('glass')?.5:1);
 const speed=()=>160*HR().spd*(1+.04*mlv('spd'))*(1+.1*L('draft'));
 const magnet=()=>60*(1+.3*L('pull'));
@@ -368,15 +370,15 @@ function newGame(mode='main',hero='ember',mods=[],extra=null){
  G.rerolls=mlv('reroll');setupStage();G.p.hp=maxHp();renderOwned();
 }
 function setupStage(){Object.assign(G,{killed:0,quota:Math.round(stg().q*(mod('swarm')?1.3:1)),bossSp:0,boss:null,clearT:0,hitStage:0,chestDone:0,evDone:0,E:[],EB:[],W:[],M:[],I:[],spawnT:1.5,stT:0});
- G.toSpawn=G.quota;musicStage()}
+ G.toSpawn=G.quota;musicStage();if(BOT&&BOT.cur){BOT.cur.st={s:G.stage,t0:G.t,dmg:0,kills0:G.kills};BOT.cur.stages.push(BOT.cur.st)}}
 function renderOwned(){ownedEl.innerHTML=Object.keys(G.sk).map(k=>`<span class="chip" style="--c:${SK[k].col}">${ico(k)}${SK[k].n}<b>${SK[k].evo?'★':G.sk[k]}</b></span>`).join('')}
 function toast(t,big){G.msg={t,a:big?3.5:2.8,big}}
 const achQ=[];
-function ach(id){if(ACHS[id])return;ACHS[id]=1;store.set('ogonek-ach',ACHS);const a=ACH.find(x=>x.id==id);if(a)achQ.push(a.n);sfx('ach')}
+function ach(id){if(BOT||ACHS[id])return;ACHS[id]=1;store.set('ogonek-ach',ACHS);const a=ACH.find(x=>x.id==id);if(a)achQ.push(a.n);sfx('ach')}
 
 // ================= SAVES =================
 const SAVE='ogonek-save2';
-function saveGame(quiet){if(!G||G.over||G.t<1)return;
+function saveGame(quiet){if(BOT||!G||G.over||G.t<1)return;
  const E=G.E.filter(e=>!e.dead);
  store.set(SAVE,{v:2,mode:G.mode,hero:G.hero,mods:G.mods,t:G.t,kills:G.kills,coins:G.coins,stage:G.stage,killed:G.killed,quota:G.quota,toSpawn:G.toSpawn,bossSp:G.bossSp,
   chestDone:G.chestDone,evDone:G.evDone,hitStage:G.hitStage,revived:G.revived,rerolls:G.rerolls,p:G.p,sk:G.sk,cd:G.cd,pending:G.pending,E,X:G.X.map(x=>({x:x.x,y:x.y,v:x.v})),
@@ -409,33 +411,33 @@ function circle(type,n){for(let i=0;i<n;i++){const a=i/n*TAU;spawn(type,G.p.x+Ma
 function nearest(x,y,md,ex){let b=null,bd=md*md;for(const e of G.E){if(e.dead||(ex&&ex.has(e)))continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;b=e}}return b}
 function burst(x,y,col,n,sp=170){for(let i=0;i<n&&G.Q.length<700;i++){const a=R()*TAU,s=40+R()*sp;G.Q.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.3+R()*.5,col,r:1+R()*2})}}
 function shoot(e,n,spread,spd=170){const a0=Math.atan2(G.p.y-e.y,G.p.x-e.x);for(let i=0;i<n;i++){const a=n>6?i/n*TAU:a0+(i-(n-1)/2)*spread;
- G.EB.push({x:e.x,y:e.y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,r:6,t:4.5,dmg:Math.round(e.dmg*.7),col:e.type=='wisp'?'rgba(120,255,190,1)':'rgba(220,120,255,1)'})}sfx('pew')}
+ G.EB.push({x:e.x,y:e.y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,r:6,t:4.5,src:e.type,dmg:Math.round(e.dmg*.7),col:e.type=='wisp'?'rgba(120,255,190,1)':'rgba(220,120,255,1)'})}sfx('pew')}
 function drop(x,y,k){G.I.push({x,y,k,t:0})}
 function hurt(e,d,q){
  if(e.dead)return;d*=dmgMul();e.hp-=d;e.fl=.08;if(!q)sfx('hit');
  if(!q&&SET.nums&&G.N.length<70)G.N.push({x:e.x+(R()-.5)*12,y:e.y-e.r,v:Math.round(d),t:.6});
  if(e.hp>0)return;
- e.dead=1;G.kills++;META.kills++;if(!e.sum)G.killed++;sfx('kill');
+ e.dead=1;G.kills++;if(!BOT)META.kills++;if(!e.sum)G.killed++;sfx('kill');
  if(G.kills>=100)ach('first');if(META.kills>=1000)ach('hunter');
  const col={golem:'#ff7a2f',moth:'#cfc6e6',spider:'#a0522d',wisp:'#7dffc0',crow:'#555',double:'#a070ff',queen:'#ff8ad8'}[e.type]||'#9a7cff';
  burst(e.x,e.y,col,ET[e.type].boss?60:9);
- if(ET[e.type].boss){for(let i=0;i<30;i++)G.X.push({x:e.x+(R()-.5)*100,y:e.y+(R()-.5)*100,v:4});drop(e.x,e.y,'chest');G.boss=null;
+ if(ET[e.type].boss){for(let i=0;i<30;i++)G.X.push({x:e.x+(R()-.5)*100,y:e.y+(R()-.5)*100,v:4});drop(e.x,e.y,'chest');G.boss=null;if(BOT&&BOT.cur.st)BOT.cur.st.bt=G.t-(BOT.cur.st.b0||G.t);
   toast(ET[e.type].n+' повержен'+(e.type=='queen'?'а':''),1);if(e.type=='queen')ach('queen');G.shake=.4;sfx('boom');return}
  const ch=(e.type=='golem'?.12:.012)*(mod('rich')?3:1);if(!e.sum&&R()<ch){const r=R();drop(e.x,e.y,r<.45?'potion':r<.78?'magnet':'bomb')}
  if(G.X.length<450)G.X.push({x:e.x,y:e.y,v:e.xp});else G.X[R()*G.X.length|0].v+=e.xp}
 function gainXp(v){const p=G.p;G.coins+=v;p.xp+=v*(1+.1*mlv('xp'));sfx('pick');while(p.xp>=p.need){p.xp-=p.need;p.lvl++;p.need=need(p.lvl);G.pending++}}
-function playerHit(d){const p=G.p;if(p.inv>0||G.clearT>0)return;p.hp-=d;p.inv=.6;G.hitStage=1;G.shake=.22;G.hurtA=.5;burst(p.x,p.y,'#ffb347',10);sfx('hurt');
+function playerHit(d,src){const p=G.p;if(p.inv>0||G.clearT>0)return;p.hp-=d;if(BOT){BOT.cur.st.dmg+=d;BOT.cur.src=src}p.inv=.6;G.hitStage=1;G.shake=.22;G.hurtA=.5;burst(p.x,p.y,'#ffb347',10);sfx('hurt');
  if(p.hp<=0){if(mlv('revive')&&!G.revived){G.revived=1;p.hp=maxHp()*.5;p.inv=2.5;bomb(260,999);toast('Второе дыхание!',1)}else finish(false)}}
 function bomb(rad,dmg){const p=G.p;G.FX.push({k:'ring',x:p.x,y:p.y,r:rad,t:0,d:.5});G.EB=[];for(const e of G.E)if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<rad+e.r)hurt(e,ET[e.type].boss?dmg*.15:dmg,1);G.shake=.35;sfx('boom')}
 function useItem(it){const p=G.p;sfx(it.k=='chest'?'chest':'item');burst(it.x,it.y,'#ffd36b',18);
- if(it.k=='chest'){G.pending++;G.coins+=25;META.chests++;if(META.chests>=10)ach('chests');toast('Сундук: бесплатное усиление')}
+ if(it.k=='chest'){G.pending++;G.coins+=25;if(!BOT)META.chests++;if(META.chests>=10)ach('chests');toast('Сундук: бесплатное усиление')}
  else if(it.k=='potion'){p.hp=Math.min(maxHp(),p.hp+maxHp()*.35);toast('Зелье: +35% здоровья')}
  else if(it.k=='magnet'){for(const x of G.X)x.pull=1;toast('Магнит: все угольки ваши')}
  else{bomb(Math.max(W,H)*.7,120+G.stage*60);toast('Бомба!')}}
-function stageClear(){G.clearT=2.4;for(const it of G.I)if(it.k!='bomb')useItem(it);G.I=[];for(const x of G.X)x.pull=1;for(const e of G.E)if(!e.dead){e.dead=1;burst(e.x,e.y,'#9a7cff',6)}G.EB=[];sfx('clear');
+function stageClear(){G.clearT=2.4;if(BOT){const q=BOT.cur.st;q.t=G.t-q.t0;q.rank=G.p.lvl;q.clear=1;q.kills=G.kills-q.kills0}for(const it of G.I)if(it.k!='bomb')useItem(it);G.I=[];for(const x of G.X)x.pull=1;for(const e of G.E)if(!e.dead){e.dead=1;burst(e.x,e.y,'#9a7cff',6)}G.EB=[];sfx('clear');
  toast(`${stg().n}: уровень пройден!`,1);if(!G.hitStage)ach('clean');if(G.stage==2)ach('swamp');if(G.stage==4)ach('ruins')}
 function nextStage(){if(G.stage>=5){finish(true);return}
- G.stage++;setupStage();G.p.hp=Math.min(maxHp(),G.p.hp+maxHp()*.3);saveGame(1);st='stagescr';clearKeys();const s=stg();
+ G.stage++;setupStage();G.p.hp=Math.min(maxHp(),G.p.hp+maxHp()*.3);if(BOT){st='play';return}saveGame(1);st='stagescr';clearKeys();const s=stg();
  show(`<div class="eyebrow">Уровень ${G.stage} из 5</div><h2>${s.n}</h2><p>${s.d}</p><div class="stats"><span>Убито<b>${G.kills}</b></span><span>Время<b>${fmt(G.t)}</b></span><span>Врагов впереди<b>${G.quota}</b></span></div><p>Огонёк подлечился на 30%.</p><button class="btn" data-act="go">В путь</button>`)}
 
 const K={},joy={on:0,id:null,ox:0,oy:0,x:0,y:0,dx:0,dy:0};
@@ -444,7 +446,7 @@ const K={},joy={on:0,id:null,ox:0,oy:0,x:0,y:0,dx:0,dy:0};
 function update(dt){
  const p=G.p,s=stg();G.t+=dt;G.stT+=dt;
  let mx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),my=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0);
- if(joy.on){mx+=joy.dx;my+=joy.dy}const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
+ if(joy.on){mx+=joy.dx;my+=joy.dy}if(BOT){[mx,my]=botInput();if(G.stT>900){BOT.cur.src='timeout';finish(false);return}}const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
  let sp=speed();if(G.W.some(w=>(w.x-p.x)**2+(w.y-p.y)**2<w.r*w.r))sp*=.55;if(inPool(p.x,p.y))sp*=.65;
  const tvx=mx*sp,tvy=my*sp,k=Math.min(1,dt*(s.ice?2.6:14));p.vx+=(tvx-p.vx)*k;p.vy+=(tvy-p.vy)*k;
  p.x+=p.vx*dt;p.y+=p.vy*dt;collide(p);p.mx+=(mx-p.mx)*Math.min(1,dt*8);
@@ -456,7 +458,7 @@ function update(dt){
   if(alive<s.cap){G.spawnT=s.int*(.7+R()*.6);const n=Math.min(G.toSpawn,1+(R()<.35?1:0)+(G.stage>3&&R()<.3?1:0));for(let i=0;i<n;i++){const[x,y]=edgePos();spawn(pickType(),x,y);G.toSpawn--}}else G.spawnT=.3}
  if(!G.chestDone&&G.killed>=G.quota/2){G.chestDone=1;const a=R()*TAU;drop(p.x+Math.cos(a)*300,p.y+Math.sin(a)*300,'chest');toast('Где-то рядом сундук');sfx('warn')}
  if(!G.evDone&&G.killed>=G.quota*.6&&(G.stage==3||G.stage==5)){G.evDone=1;circle('moth',24);toast('Рой мотыльков!');sfx('warn')}
- if(!G.clearT&&G.killed>=G.quota){if(s.boss&&!G.bossSp){G.bossSp=1;const[x,y]=edgePos();G.boss=spawn(s.boss,x,y,true);toast(ET[s.boss].n+(s.boss=='queen'?' прилетела':' пробудился'),1);sfx('boss');G.shake=.3}
+ if(!G.clearT&&G.killed>=G.quota){if(s.boss&&!G.bossSp){G.bossSp=1;const[x,y]=edgePos();G.boss=spawn(s.boss,x,y,true);if(BOT)BOT.cur.st.b0=G.t;toast(ET[s.boss].n+(s.boss=='queen'?' прилетела':' пробудился'),1);sfx('boss');G.shake=.3}
   else if(!s.boss||!G.boss)stageClear()}
  if(G.clearT>0&&(G.clearT-=dt)<=0){G.clearT=0;nextStage();return}
 
@@ -511,7 +513,7 @@ function update(dt){
   e.fl-=dt;e.rc-=dt;
   if(e.burn>0){e.burn-=dt;if((e.bt-=dt)<=0){e.bt=.25;hurt(e,4,1)}}
   if(e.rc<=0&&!e.dead)for(const o of G.orbs){if((e.x-o[0])**2+(e.y-o[1])**2<(e.r+10+(sun?4:0))**2){hurt(e,od);e.rc=.35;break}}
-  if(!e.dead&&d<e.r+p.r)playerHit(e.dmg);
+  if(!e.dead&&d<e.r+p.r)playerHit(e.dmg,e.type);
   if(st!='play')return;
  }
  const gr=new Map(),cs=48;
@@ -523,7 +525,7 @@ function update(dt){
  if(G.boss&&G.boss.dead)G.boss=null;
  G.E=G.E.filter(e=>!e.dead);
  // enemy bullets, webs, items
- for(const b of G.EB){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t-=dt;if((b.x-p.x)**2+(b.y-p.y)**2<(b.r+p.r-2)**2){b.t=0;playerHit(b.dmg);if(st!='play')return}}
+ for(const b of G.EB){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t-=dt;if((b.x-p.x)**2+(b.y-p.y)**2<(b.r+p.r-2)**2){b.t=0;playerHit(b.dmg,b.src);if(st!='play')return}}
  G.EB=G.EB.filter(b=>b.t>0);
  for(const w of G.W)w.t-=dt;G.W=G.W.filter(w=>w.t>0);
  for(const it of G.I){it.t+=dt;if((it.x-p.x)**2+(it.y-p.y)**2<(p.r+16)**2){it.got=1;useItem(it)}if(it.k!='chest'&&it.t>40)it.got=1}
@@ -729,6 +731,7 @@ function hud(ox,oy){
   const a=Math.atan2(sy-H/2,sx-W/2),ex=clamp(W/2+Math.cos(a)*W,30,W-30),ey=clamp(H/2+Math.sin(a)*H,80,H-30);c.save();c.translate(ex,ey);c.rotate(a);c.fillStyle='#ffd36b';
   c.beginPath();c.moveTo(12,0);c.lineTo(-8,-8);c.lineTo(-8,8);c.fill();c.restore()}
  if(G.msg){c.textAlign='center';c.globalAlpha=clamp(G.msg.a,0,1);c.fillStyle='#ffd36b';c.font=`700 ${G.msg.big?30:22}px Philosopher,serif`;c.shadowColor='rgba(255,120,40,.8)';c.shadowBlur=16;c.fillText(G.msg.t,W/2,H*.27);c.shadowBlur=0;c.globalAlpha=1}
+ if(BOT){c.textAlign='left';c.fillStyle='#8fd3ff';c.font='500 13px Rubik,sans-serif';c.fillText(`БОТ · забег ${BOT.i} из ${BOT.runs} · ${HR().n} · ${BOT.speed=='max'?'максимум':'×'+BOT.speed} · Esc — стоп`,14,H-18)}
  if(G.savedA>0){c.textAlign='left';c.globalAlpha=clamp(G.savedA,0,1);c.fillStyle='#a89f93';c.font='400 13px Rubik,sans-serif';c.fillText('Сохранено',14,H-18);c.globalAlpha=1}
 }
 
@@ -825,7 +828,7 @@ function back(){if(ret=='pause'){st='play';pause()}else menu()}
 function offer(){const pool=[],evo=[];for(const k in SK){const s=SK[k],l=L(k);if(s.evo){const[a,b]=EVO[k];if(!l&&L(a)>=5&&L(b)>=1)evo.push(k)}else if(l<s.max)pool.push(k)}
  pool.sort(()=>R()-.5);const pick=[...evo,...pool].slice(0,mlv('luck')?4:3);if(!pick.length)pick.push('heal');return pick}
 function clearKeys(){for(const k in K)K[k]=0;joy.on=0;joy.dx=joy.dy=0}
-function openLevelUp(reroll){st='levelup';clearKeys();G.cards=offer();if(!reroll){sfx('lvl');G.FX.push({k:'lvl',x:G.p.x,y:G.p.y,t:0,d:.6});saveGame(1)}
+function openLevelUp(reroll){if(BOT){G.cards=offer();choose(botPick(G.cards));return}st='levelup';clearKeys();G.cards=offer();if(!reroll){sfx('lvl');G.FX.push({k:'lvl',x:G.p.x,y:G.p.y,t:0,d:.6});saveGame(1)}
  show(`<h2>Ранг ${G.p.lvl-G.pending+1}</h2><p>Выберите усиление</p><div class="cards">${G.cards.map((k,i)=>{const s=SK[k]||HEAL,l=SK[k]?L(k):0;
   return `<button class="card" data-act="pick:${k}" style="--c:${s.col}"><span class="ic">${ico(k)}</span><span class="cn">${s.n}</span><span class="cl">${s.evo?'Эволюция':k=='heal'?'Лечение':l?`ур. ${l} → ${l+1}`:'Новый · '+s.kind}</span><span class="cd">${s.d(l+1)}</span><kbd>${i+1}</kbd></button>`}).join('')}</div>
   ${G.rerolls>0?`<p style="margin-top:14px"><button class="btn ghost sm" data-act="reroll">Перебросить (${G.rerolls}) · R</button></p>`:''}`)}
@@ -834,11 +837,11 @@ function choose(k){const p=G.p;sfx('pick2');
  else{const before=maxHp();G.sk[k]=L(k)+1;G.cd[k]=0;if(k=='wick')p.hp+=maxHp()-before;if(SK[k].evo){toast(SK[k].n+'!',1);sfx('boom');ach('evo')}}
  if(Object.keys(G.sk).filter(x=>!SK[x].evo).length>=6)ach('collector');
  G.pending--;renderOwned();if(G.pending>0)openLevelUp();else{st='play';hide()}}
-function pause(){if(st!='play')return;st='pause';ret='pause';clearKeys();saveGame(1);
+function pause(){if(st!='play'||BOT)return;st='pause';ret='pause';clearKeys();saveGame(1);
  show(`<h2>Пауза</h2><p>Уровень ${G.stage} · ${stg().n} · ранг ${G.p.lvl} · игра сохранена</p><div class="menu">
  <button class="btn" data-act="resume">Продолжить</button><button class="btn ghost" data-act="settings">Настройки</button>
  <button class="btn ghost" data-act="tomenu">Выйти в меню</button></div>`)}
-function finish(won){st=won?'win':'dead';G.won=!!won;G.over=1;store.del(SAVE);clearKeys();sfx(won?'win':'lose');
+function finish(won){if(BOT){botDone(won);return}st=won?'win':'dead';G.won=!!won;G.over=1;store.del(SAVE);clearKeys();sfx(won?'win':'lose');
  const sc=score(),old=best(),rec=G.mode=='main'&&sc>old;META.coins+=G.coins;META.total+=G.coins;if(META.total>=1000)ach('rich');
  if(won){ach('dawn');if(G.mode!='main')ach('daily')}saveMeta();
  runs.push({n:NAME,mode:G.mode,hero:G.hero,score:sc,stage:G.stage,k:G.kills,t:Math.floor(G.t),l:G.p.lvl,won:!!won,d:new Date().toLocaleDateString('ru-RU')});
@@ -858,11 +861,80 @@ ov.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.
  else if(a=='hearth')hearth();else if(a=='achs')achScr();else if(a=='settings')settings();else if(a=='help')help();else if(a=='records')records();else if(a=='back')back();
  else if(a.startsWith('buy:')){const k=a.slice(4),m=META_DEF[k],l=META.lv[k]||0;if(l<m.max&&META.coins>=m.cost[l]){META.coins-=m.cost[l];META.lv[k]=l+1;saveMeta();sfx('buy');hearth()}}
  else if(a=='reroll'&&G.rerolls>0){G.rerolls--;openLevelUp(true)}
+ else if(a=='botgo'){const v=id=>ov.querySelector(id).value;botStart({hero:v('#bh'),meta:v('#bm'),runs:+v('#bn'),speed:v('#bs')=='max'?'max':+v('#bs')})}
+ else if(a=='botexit'){BOT=null;newGame();menu()}else if(a=='botagain'){BOT=null;newGame();menu();botSetup()}
+ else if(a=='botcopy'){const done=()=>{b.textContent='Скопировано'};try{navigator.clipboard.writeText(botJSON()).then(done,()=>botShowJSON())}catch(_){botShowJSON()}}
  else if(a=='tomenu'){if(st=='pause')saveGame(1);newGame();menu()}
  else if(a.startsWith('pick:')&&st=='levelup')choose(a.slice(5))});
 ov.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.set;if(!k)return;
  if(t.type=='checkbox')SET[k]=t.checked;else{SET[k]=+t.value/100;const o=t.parentNode.querySelector('output');if(o)o.textContent=t.value+'%'}saveSet();applyVol();if(k=='sfx')sfx('ui')});
-pb.addEventListener('click',()=>{if(st=='play')pause();else if(st=='pause'){st='play';hide()}});
+pb.addEventListener('click',()=>{if(BOT&&st=='play'){botStop();return}if(st=='play')pause();else if(st=='pause'){st='play';hide()}});
+
+
+// ================= TEST BOT =================
+function botInput(){const p=G.p,hp=p.hp/maxHp(),ranged=L('spark')||L('chain')||L('meteor'),want=ranged?320:SK.ring.rad(L('ring')||1)-15,mg=ranged?55:22;let fx=0,fy=0;
+ for(const e of G.E){const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,boss=ET[e.type].boss,R0=e.r+p.r+(boss?(ranged?150:60):mg);if(d>R0*2.5)continue;
+  if(e.type=='crow'){if(e.ph==1||e.tm<.8){const vx=e.ph==1?e.vx:dx,vy=e.ph==1?e.vy:dy,vl=Math.hypot(vx,vy)||1,nx=-vy/vl,ny=vx/vl,side=Math.sign(dx*nx+dy*ny)||1;fx+=nx*side*4;fy+=ny*side*4}continue}
+  const w=(boss?2.5:1)*Math.max(.6,e.dmg/10)*(R0/d)**2;fx+=dx/d*w;fy+=dy/d*w}
+ for(const b of G.EB){const dx=p.x-b.x,dy=p.y-b.y,d=Math.hypot(dx,dy)||1;if(d>160)continue;const vl=Math.hypot(b.vx,b.vy)||1,nx=-b.vy/vl,ny=b.vx/vl,side=Math.sign(dx*nx+dy*ny)||1,w=3*(160/d);
+  fx+=nx*side*w*.6+dx/d*w*.4;fy+=ny*side*w*.6+dy/d*w*.4}
+ for(const w of G.W){const dx=p.x-w.x,dy=p.y-w.y,d=Math.hypot(dx,dy)||1;if(d<w.r+30){fx+=dx/d*.8;fy+=dy/d*.8}}
+ nearObs(p.x,p.y,o=>{const dx=p.x-o.x,dy=p.y-o.y,d=Math.hypot(dx,dy)||1,lim=o.r+p.r+35;if(d<lim){const w=1.2*(lim-d)/35;fx+=dx/d*w-dy/d*w*.6;fy+=dy/d*w+dx/d*w*.6}});
+ const threat=Math.hypot(fx,fy);let tg=null,bs=1e9;
+ for(const it of G.I){const d=Math.hypot(it.x-p.x,it.y-p.y),v=it.k=='chest'?3:it.k=='potion'?(hp<.6?4:.3):it.k=='bomb'?(G.E.length>25?2:.5):1;if(d<900&&d/v<bs){bs=d/v;tg=it}}
+ for(const x of G.X){const d=Math.hypot(x.x-p.x,x.y-p.y);if(d<450&&d<bs){bs=d;tg=x}}
+ if(tg){const dx=tg.x-p.x,dy=tg.y-p.y,d=Math.hypot(dx,dy)||1,w=threat>2?.5:1.3;fx+=dx/d*w;fy+=dy/d*w}
+ else if(threat<.4||!ranged){const e=nearest(p.x,p.y,900);if(e){const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1,k=d>want?1:-.2;fx+=dx/d*k-dy/d*.5;fy+=dy/d*k+dx/d*.5}}
+ const m=Math.hypot(fx,fy);return m<.15?[0,0]:[fx/m,fy/m]}
+function botPick(cards){const hp=G.p.hp/maxHp(),atk=['spark','ring','chain','flash','meteor'],na=atk.filter(k=>L(k)).length;let bk=cards[0],bs=-1;
+ for(const k of cards){const l=L(k);let v=1;
+  if(k=='heal')v=hp<.5?60:2;else if(SK[k].evo)v=100;else if(atk.includes(k))v=l?30+l*3:(na<4?26:4);
+  else if(k=='wick')v=14+(hp<.5?20:0)+(L('meteor')>=4&&!l?15:0);else if(k=='draft')v=10+(L('spark')>=4&&!l?20:0);else if(k=='pull')v=8+(L('chain')>=4&&!l?20:0);
+  if(k=='flash'&&L('ring')>=4&&!l)v+=20;v+=R()*4;if(v>bs){bs=v;bk=k}}
+ return bk}
+function botSetup(){BOT=null;ret='menu';sub(`<h2>Тестовый режим</h2><p>Бот сам проходит кампанию и собирает статистику для настройки баланса. Рекорды, Очаг и достижения при этом не меняются.</p>
+ <div class="set"><label>Герой <select id="bh"><option value="all">Все по очереди</option>${Object.entries(HEROES).map(([k,h])=>`<option value="${k}">${h.n}</option>`).join('')}</select><span></span></label>
+ <label>Очаг <select id="bm"><option value="none">Без прокачки</option><option value="full">Полный</option><option value="mine">Как у меня</option></select><span></span></label>
+ <label>Забегов <select id="bn"><option>1</option><option selected>5</option><option>10</option><option>25</option><option>50</option></select><span></span></label>
+ <label>Скорость <select id="bs"><option value="1">×1, смотреть</option><option value="5">×5</option><option value="max" selected>Максимум</option></select><span></span></label></div>
+ <button class="btn" data-act="botgo">Запустить</button>`)}
+function botStart(o){BOT={opts:o,runs:o.runs||5,heroes:o.hero=='all'?Object.keys(HEROES):[o.hero||'ember'],meta:o.meta||'none',
+ lv:o.meta=='full'?Object.fromEntries(Object.entries(META_DEF).map(([k,m])=>[k,m.max])):o.meta=='mine'?{...META.lv}:{},speed:o.speed||'max',budget:o.budget||14,results:[],i:0,cur:null};botNext()}
+function botNext(){if(BOT.i>=BOT.runs){botReport();return}const hero=BOT.heroes[BOT.i%BOT.heroes.length];BOT.i++;BOT.cur={hero,stages:[],st:null,src:null};newGame('main',hero,[]);st='play';hide()}
+function botDone(won){const c=BOT.cur;G.won=!!won;Object.assign(c,{won:!!won,stage:G.stage,t:Math.round(G.t),kills:G.kills,rank:G.p.lvl,score:score(),cause:won?null:c.src||'?',skills:{...G.sk}});
+ if(c.st&&!c.st.clear){c.st.t=G.t-c.st.t0;c.st.rank=G.p.lvl;c.st.kills=G.kills-c.st.kills0}BOT.results.push(c);st='botnext'}
+function botStop(){BOT.runs=BOT.i-1;st='botnext'}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=x=>Math.round(x*100)+'%';
+function botStats(){const RS=BOT.results,n=RS.length,rows=[];
+ for(let s=1;s<=5;s++){const reached=RS.filter(r=>r.won||r.stage>=s).length,died=RS.filter(r=>!r.won&&r.stage==s).length,all=RS.flatMap(r=>r.stages.filter(x=>x.s==s)),cl=all.filter(x=>x.clear);
+  rows.push({s,n:STAGES[s-1].n,reached,died,time:avg(cl.map(x=>x.t)),dmg:avg(all.map(x=>x.dmg)),rank:avg(cl.map(x=>x.rank)),boss:STAGES[s-1].boss?avg(all.filter(x=>x.bt).map(x=>x.bt)):null})}
+ const causes={};for(const r of RS)if(!r.won)causes[r.cause]=(causes[r.cause]||0)+1;
+ const heroes={};for(const r of RS){const h=heroes[r.hero]||(heroes[r.hero]={n:0,w:0,st:[]});h.n++;if(r.won)h.w++;h.st.push(r.won?6:r.stage)}
+ return{n,wins:RS.filter(r=>r.won).length,time:avg(RS.filter(r=>r.won).map(r=>r.t)),score:avg(RS.map(r=>r.score)),rows,causes,heroes}}
+function botInsights(S){const out=[];if(!S.n)return out;
+ if(S.wins==S.n&&S.n>=3)out.push('Бот прошёл все забеги — игра, вероятно, слишком лёгкая.');if(S.wins==0&&S.n>=3)out.push('Ни одной победы — финал может быть слишком сложным.');
+ for(const r of S.rows){if(r.reached>=2&&r.died/r.reached>.35)out.push(`«${r.n}»: погибает ${pct(r.died/r.reached)} дошедших — уровень слишком сложный.`);
+  if(r.time&&r.time<60)out.push(`«${r.n}»: проходится за ${fmt(r.time)} — слишком быстро.`);if(r.time>480)out.push(`«${r.n}»: длится ${fmt(r.time)} — затянуто.`);
+  if(r.boss&&r.boss<15)out.push(`Босс уровня «${r.n}» умирает за ${Math.round(r.boss)} с — слишком слабый.`);if(r.boss>150)out.push(`Бой с боссом на уровне «${r.n}» длится ${fmt(r.boss)} — затянут.`)}
+ const top=Object.entries(S.causes).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>=Math.max(2,(S.n-S.wins)*.5))out.push(`Чаще всего убивает: ${causeName(top[0])} (${top[1]} из ${S.n-S.wins}).`);
+ if(!out.length)out.push('Явных перекосов не видно.');return out}
+const causeName=k=>k=='timeout'?'время вышло':ET[k]?ET[k].n:'неизвестно';
+function botJSON(){return JSON.stringify({settings:{heroes:BOT.heroes,meta:BOT.meta,runs:BOT.results.length},summary:botStats(),runs:BOT.results.map(r=>({...r,st:undefined}))})}
+function botShowJSON(){const rb=ov.querySelector('#botjson');if(rb){rb.hidden=false;rb.value=botJSON();rb.select()}}
+function botReport(){st='botrep';const S=botStats(),multi=Object.keys(S.heroes).length>1;
+ show(`<h2>Отчёт бота</h2><p>${S.n} забег(ов) · ${BOT.heroes.length>1?'все герои':HEROES[BOT.heroes[0]].n} · Очаг: ${{none:'без прокачки',full:'полный',mine:'как у вас'}[BOT.meta]}</p>
+ <div class="stats"><span>Побед<b>${S.wins} / ${S.n}</b></span><span>Время победы<b>${S.time?fmt(S.time):'—'}</b></span><span>Средние очки<b>${Math.round(S.score)}</b></span></div>
+ <div class="rep"><h3>Выводы</h3><ul class="help">${botInsights(S).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h3>По уровням</h3><div class="scroll"><table class="tbl"><thead><tr><th>Уровень</th><th>Дошли</th><th>Погибли</th><th>Время</th><th>Урон по вам</th><th>Ранг в конце</th><th>Бой с боссом</th></tr></thead><tbody>
+ ${S.rows.map(r=>`<tr><td>${r.s}. ${r.n}</td><td>${r.reached}</td><td>${r.died}</td><td>${r.time?fmt(r.time):'—'}</td><td>${Math.round(r.dmg)}</td><td>${r.rank?r.rank.toFixed(1):'—'}</td><td>${r.boss==null?'':r.boss?fmt(r.boss):'—'}</td></tr>`).join('')}</tbody></table></div>
+ <h3>Причины смерти</h3>${Object.keys(S.causes).length?`<ul class="help">${Object.entries(S.causes).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li><b>${esc(causeName(k))}</b> — ${v}</li>`).join('')}</ul>`:'<p>Бот ни разу не погиб.</p>'}
+ ${multi?`<h3>По героям</h3><div class="scroll"><table class="tbl"><thead><tr><th>Герой</th><th>Забегов</th><th>Побед</th><th>Средний итог</th></tr></thead><tbody>${Object.entries(S.heroes).map(([k,h])=>`<tr><td>${HEROES[k].n}</td><td>${h.n}</td><td>${h.w}</td><td>${(()=>{const a=avg(h.st);return a>5?'победа':'уровень '+a.toFixed(1)})()}</td></tr>`).join('')}</tbody></table></div>`:''}
+ <p style="margin-top:12px">Бот уворачивается хуже человека, но не устаёт и не отвлекается. Смотрите на тенденции, а не на точные цифры.</p>
+ <textarea id="botjson" hidden readonly style="width:100%;height:120px;background:#0b0d12;color:#efe6d8;border:1px solid #262b36;border-radius:8px"></textarea></div>
+ <button class="btn" data-act="botagain">Новый тест</button><button class="btn ghost" data-act="botcopy">Скопировать данные</button><button class="btn ghost" data-act="botexit">В меню</button>`)}
+window.ogonekBot={start:o=>botStart(o),get done(){return st=='botrep'},get progress(){return BOT?{i:BOT.i,runs:BOT.runs,stage:G.stage,t:G.t}:null},stats:()=>BOT?botStats():null,json:()=>BOT?botJSON():null};
+function route(){if(location.hash=='#bot'&&!BOT&&(st=='menu'||st=='sub')){botSetup();$('#play').scrollIntoView({block:'start'})}}
+addEventListener('hashchange',route);
 
 // ================= INPUT & LOOP =================
 addEventListener('keydown',e=>{
@@ -872,6 +944,7 @@ addEventListener('keydown',e=>{
  if(st=='play')K[k]=1;
  if(st=='levelup'&&/^(Digit|Numpad)[1-4]$/.test(k)){const c2=G.cards[+k.slice(-1)-1];if(c2)choose(c2);return}
  if(st=='levelup'&&k=='KeyR'&&G.rerolls>0){G.rerolls--;openLevelUp(true);return}
+ if(BOT&&st=='play'&&(k=='KeyP'||k=='Escape')){botStop();return}
  if(k=='KeyP'||k=='Escape'){if(st=='play')pause();else if(st=='pause'){st='play';hide()}else if(st=='sub')back();return}
  if((k=='Enter'||k=='Space')&&!inBtn&&st=='stagescr'){e.preventDefault();st='play';hide()}
 });
@@ -891,10 +964,12 @@ $('#heroes').innerHTML=Object.values(HEROES).map(h=>`<li><b>${h.n}</b> <span cla
 
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;A+=dt;
- if(st=='play')update(dt);ambient(dt);
+ if(st=='play'){if(BOT&&BOT.speed!=1){const t0=performance.now(),target=BOT.speed=='max'?1e9:dt*BOT.speed;let sim=0;while(st=='play'&&sim<target&&performance.now()-t0<(BOT.budget||14)){update(1/40);sim+=1/40}}else update(dt)}
+ if(BOT&&st=='botnext')botNext();
+ ambient(dt);
  if(st=='menu'||st=='sub'&&ret=='menu'){G.p.x+=Math.cos(A*.15)*12*dt;G.p.y+=Math.sin(A*.11)*8*dt}
  draw();musicTick();const sp=st=='play'||st=='pause';if(pb.hidden===sp)pb.hidden=!sp;requestAnimationFrame(frame)}
-newGame();menu();loadBoard();requestAnimationFrame(frame);
+newGame();menu();loadBoard();route();requestAnimationFrame(frame);
 }
 </script>
 </body>
